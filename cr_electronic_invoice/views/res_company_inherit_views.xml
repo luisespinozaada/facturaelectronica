@@ -12,7 +12,7 @@
 			<field name="arch" type="xml">
             <field name="vat" position="replace"/>
                 
-                <!--TODO  agregar validaciones de attrs="{'required':[('frm_ws_ambiente','!=','disabled')]}"-->
+                <!--TODO  agregar validaciones de required="frm_ws_ambiente != 'disabled'"-->
                 
 				<field name="partner_id" position="after">
 					<field name="commercial_name" />
@@ -27,7 +27,7 @@
 					<field name="county_id" class="o_address_state" placeholder="Cantón" domain="[('state_id', '=', state_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}"/>
 					<field name="district_id" placeholder="Distrito" domain="[('county_id', '=', county_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}"/>
 					<field name="neighborhood_id" placeholder="Barrio" domain="[('district_id', '=', district_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" />
-					<field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" attrs="{'readonly': [('district_id', '!=', False)]}"/>-->
+					<field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" readonly="district_id != False"/>-->
 				</label>
 
 				<div class="o_address_format" position="replace">
@@ -57,27 +57,27 @@
                     
 					<page string="Facturación Electrónica" name="electronic_invoice" groups="cr_electronic_invoice.electronic_invoice_settings">
                         
-						<button name="to_register_client" attrs="{'invisible':['|', ('state','=','active'), ('master_api_key','=', False)]}" type="object"  string="Activar o Registrar Cliente" confirm="Desea activar o registrar el cliente, aplica solo para Cyberfuel" groups="base.group_system"/>
-						<button name="to_disable_client"  attrs="{'invisible':['|', ('state','=','inactive'), ('api_key','=', False)]}" type="object"  string="Inactivar Cliente" confirm="Desea inactivar el  cliente, aplica solo para Cyberfuel" groups="base.group_system"/>
-						<button name="to_update_crt"      attrs="{'invisible':['|', ('state','=','inactive'), ('api_key','=', False)]}" type="object" string="Actualizar Certificado" confirm="Desea actualizar el certificado, aplica solo para Cyberfuel" groups="base.group_system"/>
-						<button name="to_update_user"     attrs="{'invisible':['|', ('state','=','inactive'), ('api_key','=', False)]}" type="object" string="Actualizar Usuario" confirm="Desea actualizar el usuario, aplica solo para Cyberfuel" groups="base.group_system"/>
+						<button name="to_register_client" invisible="state == 'active' or not master_api_key" type="object"  string="Activar o Registrar Cliente" confirm="Desea activar o registrar el cliente, aplica solo para Cyberfuel" groups="base.group_system"/>
+						<button name="to_disable_client"  invisible="state == 'inactive' or not api_key" type="object"  string="Inactivar Cliente" confirm="Desea inactivar el  cliente, aplica solo para Cyberfuel" groups="base.group_system"/>
+						<button name="to_update_crt" invisible="state == 'inactive' or not api_key" type="object" string="Actualizar Certificado" confirm="Desea actualizar el certificado, aplica solo para Cyberfuel" groups="base.group_system"/>
+						<button name="to_update_user" invisible="state == 'inactive' or not api_key" type="object" string="Actualizar Usuario" confirm="Desea actualizar el usuario, aplica solo para Cyberfuel" groups="base.group_system"/>
                         
 						<group >
 							<group cols="2" string="Datos del Ministerio de Hacienda" name="data_mh">
                                 
 								<field name="frm_ws_ambiente" widget="radio"/>
-								<field name="signature" attrs="{'required':[('frm_ws_ambiente','!=','disabled')]}"/>
-								<field name="frm_pin" password="True" attrs="{'required':[('frm_ws_ambiente','!=','disabled')]}"/>
-								<field name="expiration_date_p12" readonly="1"/>
-								<field name="frm_ws_identificador" attrs="{'required':[('frm_ws_ambiente','!=','disabled')]}"/>
-								<field name="frm_ws_password" password="True" attrs="{'required':[('frm_ws_ambiente','!=','disabled')]}"/>
+								<field name="signature" required="frm_ws_ambiente != 'disabled'"/>
+								<field name="frm_pin" password="True" required="frm_ws_ambiente != 'disabled'"/>
+								<field name="expiration_date_p12"/>
+								<field name="frm_ws_identificador" required="frm_ws_ambiente != 'disabled'"/>
+								<field name="frm_ws_password" password="True" required="frm_ws_ambiente != 'disabled'"/>
                                 
 							</group>
 							<group cols="2" string="Datos de Cyberfuel" name="data_cyberfuel">
                                 
 								<field name="state" readonly="1"/>
-								<field name="master_api_key" password="True" attrs="{'invisible':[('activated','=',True)]}"/>
-								<field name="api_key" password="True" attrs="{'invisible':[('activated','=',False)]}"/>
+								<field name="master_api_key" password="True" invisible="activated"/>
+								<field name="api_key" password="True" invisible="not activated"/>
 								<field name="activated" readonly="True" invisible="True" />
                                 
 							</group>
@@ -99,7 +99,7 @@
 									<field name="iva_condition_id" />
 									<field name="validate_pdf"/>
 									<field name="health_service"/>
-									<field name="tax_return_iva" attrs="{'invisible':[('health_service','=', False)]}" domain="[('company_id', '=', id)]"/>
+									<field name="tax_return_iva" invisible="not health_service" domain="[('company_id', '=', id)]"/>
 									<field name="product_id_electronic_voucher" domain="['|', ('company_id', '=', False), ('company_id', '=', id)]"/>
 								
                                 </group>
@@ -112,7 +112,7 @@
                                 <tree editable="bottom">
 									
                                     <field name="element" required="1" help="Etiqueta solicitada por el cliente para su lectura "/>
-									<field name="code" help="Código que provee el cliente que será utilizado para identificar el elemento. Ejemplo final en el XML: &lt;OtroTexto codigo='WMNumeroOrden'&gt;" placeholder="WMNumeroOrden" attrs="{'required': [('element', '=', 'CompraEntrega')]}"/>
+									<field name="code" help="Código que provee el cliente que será utilizado para identificar el elemento. Ejemplo final en el XML: &lt;OtroTexto codigo='WMNumeroOrden'&gt;" placeholder="WMNumeroOrden" required="element == 'CompraEntrega'"/>
 									<field name="read_only" help="Los campos 'Elemento' y 'Código Tecnico' se tornan no editables en facturas"/>
 									<field name="content_label" required="1" help="Nombre a mostrar en facturas referente al contenido solicitado. Este nombre es solo visual para orientación del colaborador sobre que dato se solicita" placeholder="Número de orden"/>
 									<field name="content" help="Dato predefinido. Ejemplo final en el xml: &lt;OtroTexto codigo='WMNumeroOrden'&gt;7700356541&lt;/OtroTexto&gt;"/>

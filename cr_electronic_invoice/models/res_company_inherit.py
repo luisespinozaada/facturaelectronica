@@ -268,7 +268,7 @@ class CompanyElectronic(models.Model):
 		return standard_tools.get_valid_phone(self.fax, self.fax_code)
 
 	def write(self, vals):
-		superr = super(CompanyElectronic, self).write(vals)
+		_logger.critical(vals)
 		for panert in self:
 			if panert.phone_code:
 				message = standard_tools.validate_phone_code(panert.phone_code)
@@ -300,4 +300,6 @@ class CompanyElectronic(models.Model):
 				message = standard_tools.validate_identification(cedula, str(panert.identification_id.code))
 				if message:
 					raise UserError(message)
+			vals['expiration_date_p12'] = self.expiration_date_p12 
+		superr = super(CompanyElectronic, self).write(vals)
 		return superr

@@ -56,7 +56,7 @@
 						<group>
 							<field name="is_electronic_invoice" required="1"/>
 							<field name="fname_electronic_voucher" invisible="1"/>
-                            <field name="electronic_voucher" filename="fname_electronic_voucher" attrs="{'invisible':[('is_electronic_invoice','=', False)]}"/>
+                            <field name="electronic_voucher" filename="fname_electronic_voucher" invisible="not is_electronic_invoice"/>
 							<field name="number_electronic" required="1"/>
 							<field name="date_invoice" required="1"/>
 							<field name="date_issuance" invisible="1"/>

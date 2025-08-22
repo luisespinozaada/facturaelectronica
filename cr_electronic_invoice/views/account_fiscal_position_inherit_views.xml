@@ -38,7 +38,7 @@
                             <group>
                                 <field name="date_issue" required="1"/>
                                 <field name="default_time_issue" invisible="1"/>
-                                <field name="time_issue" required="1" placeholder="00:00:00" attrs="{'readonly':[('default_time_issue', '=', True)]}" force_save="1"/>
+                                <field name="time_issue" required="1" placeholder="00:00:00" readonly="default_time_issue" force_save="1"/>
                                 <field name="due_date" />
 
                                 <label for="purchase_percentage"/>

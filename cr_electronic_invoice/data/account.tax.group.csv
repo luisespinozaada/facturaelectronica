@@ -1,0 +1,3 @@
+id,name,country_id
+invoice_tax_group_1,Impuestos ventas,CR
+invoice_tax_group_2,Impuestos compras,CR

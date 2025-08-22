@@ -3,7 +3,7 @@ from odoo import models, fields, api, _
 import json
 import requests
 from datetime import datetime
-from odoo.exceptions import UserError, Warning, ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 class ExonerationTaxElectronicInvoice(models.Model):
 	_name = "exoneration.tax.electronic.invoice"

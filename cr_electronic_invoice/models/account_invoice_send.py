@@ -3,8 +3,8 @@
 from odoo import models, fields, api, _
 
 
-class AccountInvoiceSendElectronicInvoice(models.TransientModel):
-	_inherit = "account.invoice.send"
+class AccountInvoiceSendElectronicInvoice(models.Model):
+	_inherit = "account.move"
 
 	@api.onchange('template_id')
 	def onchange_template_id(self):

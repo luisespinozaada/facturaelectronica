@@ -305,7 +305,7 @@ class AccountInvoiceElectronicMH(models.Model):
 								else:
 									inv.state_tributacion = state_temp
 					if config.mode_debug:
-						_logger.info('\n---------------------------------\nDocumento: ' + str(response_content.get('ind-estado')) + '\n---------------------------------\n')
+						_logger.info('\n--------------------------------\nDocumento: ' + str(response_content.get('ind-estado')) + '\n---------------------------------\n')
 				else:
 					inv.electronic_invoice_return_message = 'Error de MH consultando el documento: \n' + str(response_content)
 					inv.state_tributacion = 'consultar_error'
@@ -454,7 +454,6 @@ class AccountInvoiceElectronicMH(models.Model):
 			totalservicioexento = 0.0
 			totalmercaderiagravado = 0.0
 			totalmercaderiaexento = 0.0
-			productoserv = 0.0
 			totalservexonerado = 0.0
 			totalmercexonerada = 0.0
 			resumen_total_discount = 0
@@ -463,9 +462,6 @@ class AccountInvoiceElectronicMH(models.Model):
 			total_iva_devuelto = 0.0
 			total_exoneracion = 0.0
 			total_otros_cargos = 0.0
-
-			otros_cargos_str = ''
-			
 			otros_cargos = dict()
 			for inv_line in inv.invoice_line_ids:
 				if inv_line.display_type:
@@ -473,6 +469,7 @@ class AccountInvoiceElectronicMH(models.Model):
 					impuestos_acumulados = 0
 					iva_acumulado = 0
 					impuestos = ''
+					base_imponible = ''
 					discount_line = 0
 					discount_note_tmp = False
 					quantity_line = standard_tools.round_decimal(inv_line.quantity, 3)
@@ -483,24 +480,6 @@ class AccountInvoiceElectronicMH(models.Model):
 					tax_iva = list()
 					tax_ids = list()
 					price_include_tax = 0
-
-					if inv_line.product_id.check_propina:
-						total_otros_cargos += inv_line.price_subtotal
-						productoserv += total_otros_cargos
-						is_charge_line = True
-
-						cod = "06"
-						imp_name = 'Servicio 10%'
-						porciento = 10.0
-						
-						otros_cargos_str += """
-								<OtrosCargos>
-									<TipoDocumento>""" + cod + """</TipoDocumento>
-									<Detalle>""" + imp_name + """</Detalle>
-									<Porcentaje>""" + str(porciento) + """</Porcentaje>
-									<MontoCargo>""" + str(standard_tools.round_decimal(productoserv, 5)) + """</MontoCargo>
-								</OtrosCargos>"""
-						
 					for tax_id in inv_line.tax_ids:
 						if tax_id.price_include:
 							price_include_tax += tax_id.amount
@@ -520,7 +499,8 @@ class AccountInvoiceElectronicMH(models.Model):
 
 					for tax_id in tax_ids:
 						if (tax_id.tax_type and tax_id.tax_type.code != '00') or (inv.fiscal_position_id and not tax_id.other_charge):
-							discont_apli = standard_tools.round_decimal(price_unit_line * (1 - (inv_line.discount or 0.0) / 100.0), 5)
+							# discont_apli = standard_tools.round_decimal(price_unit_line * (1 - (inv_line.discount or 0.0) / 100.0), 5)
+							discont_apli = standard_tools.round_decimal(price_unit_line * (1 - (0.0) / 100.0), 5)
 							# Se ordena la lista porque el impuesto de venta se cancula sobre el acumulado de impuestos de otros tipos
 
 							exoneracion = ''
@@ -552,7 +532,7 @@ class AccountInvoiceElectronicMH(models.Model):
 										purchase_percentage = doc_exoneration.purchase_percentage
 										purchase_percentage_base = int(tax_id.amount)
 
-									montoimpuesto = ((quantity_line * discont_apli) + impuestos_acumulados) * (purchase_percentage / 100.0)
+									montoimpuesto = (quantity_line * discont_apli) * (purchase_percentage / 100.0)
 									montoimpuesto = standard_tools.round_decimal(montoimpuesto, 5)
 									total_exoneracion_line += montoimpuesto
 									total_exoneracion += montoimpuesto
@@ -568,7 +548,7 @@ class AccountInvoiceElectronicMH(models.Model):
 									"""
 
 							if tax_id.tax_type.code == '01':
-								impuesto_num = standard_tools.round_decimal(((quantity_line * discont_apli) + impuestos_acumulados) * ((tax_id.amount or 0.0) / 100.0), 5)
+								impuesto_num = standard_tools.round_decimal((quantity_line * discont_apli) * ((tax_id.amount or 0.0) / 100.0), 5)
 								iva_acumulado += impuesto_num
 							else:
 								impuesto_num = standard_tools.round_decimal(quantity_line * discont_apli * ((tax_id.amount or 0.0) / 100.0), 5)
@@ -591,6 +571,7 @@ class AccountInvoiceElectronicMH(models.Model):
 									""" + moto_exportacion + """
 									""" + exoneracion + """
 								</Impuesto>"""
+
 
 								impuestos_acumulados += impuesto_num
 								impuestos_total += impuesto_num
@@ -619,6 +600,7 @@ class AccountInvoiceElectronicMH(models.Model):
 						numero += 1
 						sud_total = standard_tools.round_decimal(price_unit_line * quantity_line, 6)
 						sud_total = standard_tools.round_decimal(sud_total, 5)
+						base_imponible = """<BaseImponible>""" + str(standard_tools.round_decimal(sud_total, 5)) + """</BaseImponible>"""
 						totalcomprobante += sud_total
 
 						if inv_line.discount:
@@ -637,24 +619,17 @@ class AccountInvoiceElectronicMH(models.Model):
 							m_s_gravado = standard_tools.round_decimal(sud_total * (1 - percentage_exo), 5)
 						else:
 							m_s_exento = sud_total
-							
+
 						if inv_line.product_id.type == 'service':
 							# Servicios
 							totalserviciogravado += m_s_gravado
 							totalservexonerado += m_s_exonerado
 							totalservicioexento += m_s_exento
-							
-							if inv_line.product_id.check_propina:
-								totalserviciogravado -= productoserv
-								
 						else:
 							# Mercancias
 							totalmercaderiagravado += m_s_gravado
 							totalmercexonerada += m_s_exonerado
 							totalmercaderiaexento += m_s_exento
-							
-							if inv_line.product_id.check_propina:
-								totalmercaderiagravado -= productoserv
 
 						unidad_comercial = ''
 						if inv_line.product_id.commercial_measurement:
@@ -696,6 +671,7 @@ class AccountInvoiceElectronicMH(models.Model):
 								<MontoTotal>""" + str(standard_tools.round_decimal(sud_total, 5)) + """</MontoTotal>
 								""" + discount + """
 								<SubTotal>""" + str(standard_tools.round_decimal(sud_total - discount_line, 5)) + """</SubTotal>
+								""" + base_imponible + """
 								""" + impuestos + """
 								<ImpuestoNeto>""" + str(impuesto_neto) + """</ImpuestoNeto>
 								<MontoTotalLinea>""" + str(standard_tools.round_decimal(sud_total - discount_line + impuestos_acumulados - total_exoneracion_line, 5)) + """</MontoTotalLinea>
@@ -839,8 +815,9 @@ class AccountInvoiceElectronicMH(models.Model):
 						# todo OtroContenido debe llevar dentro solo etiquetas y xmlns, aplicar children
 						otros += tag
 
+			otros_cargos_str = ''
 			total_otros_cargos_str = ''
-			if total_otros_cargos or otros_cargos:
+			if otros_cargos:
 				for code, value in otros_cargos.items():
 					porcentaje = ''
 					if value['rate'] != 0:

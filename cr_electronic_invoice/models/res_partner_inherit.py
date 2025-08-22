@@ -4,7 +4,7 @@ from odoo import models, fields, api, _
 from . import standard_tools
 import json
 import requests
-from odoo.exceptions import UserError, Warning, ValidationError
+from odoo.exceptions import UserError, ValidationError
 from datetime import datetime
 
 
@@ -289,12 +289,9 @@ class PartnerElectronic(models.Model):
 							message += ', Correo: ' + email.name
 							raise ValidationError(message)
 
-	@api.constrains('ref', 'identification_id', 'type', 'tipo_id')
+	@api.constrains('ref', 'identification_id', 'type')
 	def _check_identification(self):
 		for rec in self:
-			if rec.tipo_id and not rec.identification_id:
-				rec.identification_id = self.env["identification.type"].search([('code', '=', rec.tipo_id)])
-				
 			if rec.ref or rec.identification_id:
 				if not rec.ref:
 					raise ValidationError("Por favor ingrese una Cédula")

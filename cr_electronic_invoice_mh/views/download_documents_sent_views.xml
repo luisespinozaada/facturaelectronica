@@ -14,15 +14,15 @@
                         <separator string="Consulta de facturas registradas en Ministerio de Hacienda"/>
                         <separator string="Se realiza una petición a MH para descargar información básica de las facturas enviadas y registradas" style="font-size: 12px;"/><br/>
                         <group>
-                            <group attrs="{'invisible':[('consult_invoce', '!=', False)]}">
+                            <group invisible="consult_invoce">
                                 <field name="partner_id" options="{'no_create': True}"/>
                                 <field name="limit"/>
                                 <field name="offset"/>
                             </group>
                             <group>
                                 <field name="consult_invoce" />
-                                <field name="invoice_id" attrs="{'invisible':[('consult_invoce', '=', False)]}" options="{'no_create': True}" domain="[('number_electronic', '!=', False)]"/>
-                                <field name="number_electronic" attrs="{'invisible':[('consult_invoce', '=', False)]}"/>
+                                <field name="invoice_id" invisible="not consult_invoce" options="{'no_create': True}" domain="[('number_electronic', '!=', False)]"/>
+                                <field name="number_electronic" invisible="not consult_invoce"/>
                             </group>
                         </group>
                         <field name="lines_ids" widget="one2many_list" nolabel="1" readonly="1">
