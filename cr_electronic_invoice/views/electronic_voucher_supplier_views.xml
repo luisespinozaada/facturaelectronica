@@ -29,42 +29,42 @@
         <field name="arch" type="xml">
             <form duplicate="0">
                 <header>
-                    <button string="Validar" type="object" name="validate_xml" attrs="{'invisible':[('state_tributacion', '!=', False)]}" class="oe_highlight"/>
-                    <button name="action_create_invoice" string="Crear Factura de Proveedor" type="object" attrs="{'invisible':['|', ('invoice_id', '!=', False), ('xml_supplier_approval', '=', False)]}"/>
-                    <button name="create_provider" string="Crear contacto de proveedor" type="object" attrs="{'invisible':['|', ('partner_id', '!=', False), ('xml_supplier_approval', '=', False)]}"/>
+                    <button string="Validar" type="object" name="validate_xml" invisible="not state_tributacion" class="oe_highlight"/>
+                    <button name="action_create_invoice" string="Crear Factura de Proveedor" type="object" invisible="invoice_id or not xml_supplier_approval"/>
+                    <button name="create_provider" string="Crear contacto de proveedor" type="object" invisible="partner_id or not xml_supplier_approval"/>
                 </header>
                 <sheet>
-                    <label for="consecutive_number_receiver" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" attrs="{'invisible':[('state_tributacion','!=','aceptado')]}" />
-                    <label for="consecutive_number_receiver" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" attrs="{'invisible':[('state_tributacion','!=','rechazado')]}" />
-                    <label for="consecutive_number_receiver" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" attrs="{'invisible':[('state_tributacion','!=','esperando')]}" />
-                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" attrs="{'invisible':[('state_tributacion','!=','enviado')]}" />
-                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" attrs="{'invisible':[('state_tributacion','!=','procesando')]}" />
-                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" attrs="{'invisible':[('state_tributacion','!=','recibido')]}" />
-                    <label for="consecutive_number_receiver" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" attrs="{'invisible':[('state_tributacion','not in',('enviado_error','conexion_error', 'error'))]}" />
-                    <label for="consecutive_number_receiver" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Borrador" attrs="{'invisible':[('state_tributacion','!=', False)]}" />
-                    <label for="consecutive_number_receiver" style="color:gray;font-size: 20px;float:right;border: 1px solid gray;padding:5px" string="No presentable" attrs="{'invisible':[('state_tributacion','!=','not_presentable')]}" />
+                    <label for="consecutive_number_receiver" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" invisible="state_tributacion != 'aceptado'"/>
+                    <label for="consecutive_number_receiver" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" invisible="state_tributacion != 'rechazado'"/>
+                    <label for="consecutive_number_receiver" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" invisible="state_tributacion != 'esperando'"/>
+                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" invisible="state_tributacion != 'enviado'"/>
+                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" invisible="state_tributacion != 'procesando'"/>
+                    <label for="consecutive_number_receiver" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" invisible="state_tributacion != 'recibido'"/>
+                    <label for="consecutive_number_receiver" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" invisible="state_tributacion not in ('enviado_error','conexion_error', 'error')" />
+                    <label for="consecutive_number_receiver" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Borrador" invisible ="state_tributacion"/>
+                    <label for="consecutive_number_receiver" style="color:gray;font-size: 20px;float:right;border: 1px solid gray;padding:5px" string="No presentable" invisible="state_tributacion != 'not_presentable'" />
 
                     <label for="consecutive_number_receiver" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Comprobante Electrónico" />
                     <h1><field name="consecutive_number_receiver"/></h1>
                     <group>
                         <group style="width: 100%;">
                             <field name="fname_xml_supplier_approval" invisible="1"/>
-                            <field name="xml_supplier_approval" filename="fname_xml_supplier_approval" attrs="{'readonly':[('state_tributacion', '!=', False)]}" required="1"/>
+                            <field name="xml_supplier_approval" filename="fname_xml_supplier_approval" readonly="state_tributacion" required="1"/>
                         </group>
                         <group>
                             <field name="company_id" readonly="1" string="Compañía receptora" force_save="1" invisible="0"/>
-                            <field name="state_invoice_partner" attrs="{'readonly':[('state_tributacion', '!=', False)]}" required="1"/>
-                            <field name="reason_rejection" attrs="{'readonly':[('state_tributacion', '!=', False)], 'required':[('state_invoice_partner', 'in', ('2', '3'))], 'invisible':[('state_invoice_partner', 'in', ('1', False))]}"/>
-                            <field name="journal_id" attrs="{'readonly':[('state_tributacion', '!=', False)]}" required="1" options="{'no_create': True, 'no_edit': True}"/>
-                            <field name="invoice_id" domain="[('partner_id', '=', partner_id), ('move_type', '=', 'in_invoice')]" attrs="{'readonly':[('state_tributacion', '!=', False)]}" options="{'no_create': True, 'no_edit': True}" invisible="context.get('from_invoice', False)"/>
+                            <field name="state_invoice_partner" readonly="state_tributacion" required="1"/>
+                            <field name="reason_rejection" readonly="state_tributacion" required="state_invoice_partner in ('2', '3')" invisible="state_invoice_partner in ('1', False)"/>
+                            <field name="journal_id" readonly="state_tributacion" required="1" options="{'no_create': True, 'no_edit': True}"/>
+                            <field name="invoice_id" domain="[('partner_id', '=', partner_id), ('move_type', '=', 'in_invoice')]" readonly="state_tributacion" options="{'no_create': True, 'no_edit': True}" invisible="context.get('from_invoice', False)"/>
                             <field name="date_presentation" readonly="0" required="1"/>
                         </group>
                         <group>
-                            <field name="activity_type" attrs="{'readonly':[('state_tributacion', '!=', False)], 'invisible':[('invisible_expenditure_accredit', '!=', False)], 'required':[('invisible_expenditure_accredit', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="activity_type" readonly="state_tributacion" invisible="invisible_expenditure_accredit" required="invisible_expenditure_accredit" options="{'no_create': True, 'no_open': True}"/>
                             <field name="invisible_expenditure_accredit" invisible="1"/>
-                            <field name="iva_condition_id" attrs="{'readonly':[('state_tributacion', '!=', False)], 'invisible':[('state_invoice_partner', '=', '3')]}" required="1" options="{'no_open': True, 'no_create' : True}"/>
-                            <field name="accredit_tax" attrs="{'readonly':[('state_tributacion', '!=', False)], 'invisible':[('invisible_expenditure_accredit', '!=', False)]}" required="1"/>
-                            <field name="applicable_expenditure" readonly ="1" force_save="1" attrs="{'invisible':[('invisible_expenditure_accredit', '!=', False)]}"/>
+                            <field name="iva_condition_id" readonly="state_tributacion" invisible="state_invoice_partner == '3'" required="1" options="{'no_open': True, 'no_create' : True}"/>
+                            <field name="accredit_tax" readonly="state_tributacion" invisible="invisible_expenditure_accredit" required="1"/>
+                            <field name="applicable_expenditure" readonly ="1" force_save="1" invisible="invisible_expenditure_accredit"/>
                         </group>
                     </group>
 
@@ -77,7 +77,7 @@
                             </group>
                             <group >
                                 <group>
-                                    <field name="partner_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]" attrs="{'readonly':[('state_tributacion', '!=', False)]}"/>
+                                    <field name="partner_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]" readonly="state_tributacion"/>
                                     <field name="supplier_xml" readonly="1" force_save="1"/>
                                     <field name="supplier_ref_xml" readonly="1" force_save="1"/>
                                 </group>
@@ -158,7 +158,7 @@
                                 <field name="xml_comprobante" filename="fname_xml_comprobante" readonly="1"/>
                                 <field name="fname_xml_respuesta_tributacion" invisible="1"/>
                                 <field name="xml_respuesta_tributacion" filename="fname_xml_respuesta_tributacion" readonly="1"/>
-                                <field name="electronic_invoice_return_message" readonly="1" attrs="{'invisible':[('electronic_invoice_return_message', '=', False)]}"/>
+                                <field name="electronic_invoice_return_message" readonly="1" invisible="not electronic_invoice_return_message"/>
                             </group>
                         </page>
                     </notebook>

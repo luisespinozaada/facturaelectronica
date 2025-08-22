@@ -14,7 +14,7 @@
                                 <field name="identification_id" readonly="1" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}"/>
                                 <field name="ref" readonly="1"/>
                                 <field name="email" readonly="1"/>
-                                <field name="is_additional_mail" widget="boolean_toggle" attrs="{'invisible': [('email', '=', False)]}"/>
+                                <field name="is_additional_mail" widget="boolean_toggle" invisible="email != True"/>
                                 <field name="regime" readonly="1"/>
                             </group>
 

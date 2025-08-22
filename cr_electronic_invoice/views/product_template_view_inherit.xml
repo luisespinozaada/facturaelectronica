@@ -21,7 +21,7 @@
             <field name="arch" type="xml">
 
                 <field name="taxes_id" position="attributes">
-                    <attribute name="attrs">{'required':[('sale_ok','=', True)]}</attribute>
+                    <attribute name="required">sale_ok</attribute>
                 </field>
 
                 <xpath expr="//page[last()]" position="after" >
@@ -31,7 +31,7 @@
                                 <field name="code_type_id" required="1" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
                                 <field name="commercial_measurement"/>
                                 <field name="tariff_item" placeholder="Número de 12 dígitos"/>
-                                <field name="return_iva" attrs="{'invisible':[('type','!=', 'service')]}"/>
+                                <field name="return_iva" invisible="type != 'service'"/>
                             </group>
                             <group string="Cabys">
                                 <div colspan="2" class="o_row" name="div_cabys_code">

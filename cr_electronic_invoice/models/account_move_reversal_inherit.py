@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
-
+import logging
+_logger = logging.getLogger(__name__)
 
 class AccountMoveReversalElectronicInvoice(models.TransientModel):
 	_inherit = "account.move.reversal"
@@ -22,6 +23,7 @@ class AccountMoveReversalElectronicInvoice(models.TransientModel):
 
 		if self.invoice_id and self.invoice_id.move_type == 'out_invoice':
 			type_reference_document = self.env['reference.document.line'].get_type_reference_document(self.invoice_id)
+			_logger.critical(self.reason)
 			reference_document = {
 				'invoice_id': self.invoice_id.id,
 				'reference_code_id': self.reference_code_id.id,

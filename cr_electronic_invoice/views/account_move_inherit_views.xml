@@ -13,12 +13,12 @@
 
                 <button name="button_draft" position="attributes">
                     
-                    <attribute name="attrs">{'invisible' : ['|', ('show_reset_to_draft_button', '=', False), ('state_tributacion', '!=', False)]}</attribute>
+                    <attribute name="invisible">show_reset_to_draft_button == False and state_tributacion != False</attribute>
                     
                 </button>
                 <button name="button_draft" position="after">
-                    <button name="action_debit_note" type="object" string="Agregar Nota de débito" attrs="{'invisible':['|',('state','in',('draft', 'cancel')), ('type_document','in',('02', '', '08', '05'))]}" groups="account.group_account_invoice"/>
-                    <button name="action_cancel_invoice_rejected" type="object" string="Cancelar Factura Rechazada" attrs="{'invisible':['|', ('state','!=', 'posted'), ('state_tributacion', '!=', 'rechazado')]}" groups="account.group_account_invoice"/>
+                    <button name="action_debit_note" type="object" string="Agregar Nota de débito" invisible="state in ('draft', 'cancel') or type_document in ('02', '', '08', '05')" groups="account.group_account_invoice"/>
+                    <button name="action_cancel_invoice_rejected" type="object" string="Cancelar Factura Rechazada" invisible="state != 'posted' or state_tributacion != 'rechazado'" groups="account.group_account_invoice"/>
                 </button>
 
                 <xpath expr="//header" position="after">
@@ -27,7 +27,7 @@
                          
                          class="alert alert-warning" role="alert" style="margin-bottom:0px;"
                          
-                         attrs="{'invisible': [('quantity_invoices_rejected', '=', 0)]}">
+                         invisible="quantity_invoices_rejected == 0">
                         
                         <b>Advertencia: </b>El día de hoy, tiene <b><field name="quantity_invoices_rejected" nolabel="1"/></b> Factura(s) Electrónica(s) Rechazada(s), por favor atender el caso. <button class="oe_link" type="object" name="action_quantity_invoices_rejected" style="padding: 0; vertical-align: baseline;">Ver facturas</button>
                         
@@ -36,7 +36,7 @@
                          
                          class="alert alert-warning" role="alert" style="margin-bottom:0px;"
                          
-                         attrs="{'invisible': [('quantity_invoices_error', '=', 0)]}">
+                         invisible="quantity_invoices_error == 0">
                         
                         <b>Advertencia: </b>El día de hoy, tiene <b><field name="quantity_invoices_error" nolabel="1"/></b> Factura(s) Electrónica(s) que presentan algún error, por favor atender el caso. <button class="oe_link" type="object" name="action_quantity_invoices_error" style="padding: 0; vertical-align: baseline;">Ver facturas</button>
                         
@@ -45,17 +45,17 @@
                 </xpath>
                 <xpath expr="//button[@name='open_reconcile_view']" position="after">
 
-                    <button name="action_view_nc" type="object" class="oe_stat_button" icon="fa-file-text-o" attrs="{'invisible':[('nc_count','=', 0)]}">
+                    <button name="action_view_nc" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="nc_count == 0">
                         
                         <field name="nc_count" widget="statinfo"/>
                         
                     </button>
-                    <button name="action_view_nd" type="object" class="oe_stat_button" icon="fa-file-text" attrs="{'invisible':[('nd_count','=', 0)]}">
+                    <button name="action_view_nd" type="object" class="oe_stat_button" icon="fa-file-text" invisible="nd_count == 0">
                         
                         <field name="nd_count" widget="statinfo"/>
                         
                     </button>
-                    <button name="action_view_fe" type="object" class="oe_stat_button" icon="fa-files-o" attrs="{'invisible':[('fe_count','=', 0)]}">
+                    <button name="action_view_fe" type="object" class="oe_stat_button" icon="fa-files-o" invisible="fe_count == 0">
                         
                         <field name="fe_count" widget="statinfo"/>
                         
@@ -74,40 +74,40 @@
 
                     <h1>
                         
-                        <field name="name" readonly="1" attrs="{'invisible':[('name', '=', '/'), ('posted_before', '=', False), ('quick_edit_mode', '=', False)], 'readonly': [('state', '!=', 'draft')]}" placeholder="Draft"/>
+                        <field name="name" invisible="name == '/' or not posted_before or not quick_edit_mode" readonly="state != 'draft'" placeholder="Draft"/>
 
-                        <span attrs="{'invisible': ['|', '|', ('state', '!=', 'draft'), ('name', '!=', '/'), ('quick_edit_mode', '=', True)]}"></span>
+                        <span invisible="name == '/' or not posted_before or not quick_edit_mode"></span>
                         
                         <br/>
 
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" attrs="{'invisible':[('state_tributacion','!=','aceptado')]}"/>
-                        <label for="name" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" attrs="{'invisible':[('state_tributacion','!=','rechazado')]}"/>
-                        <label for="name" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" attrs="{'invisible':[('state_tributacion','!=','esperando')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" attrs="{'invisible':[('state_tributacion','!=','enviado')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" attrs="{'invisible':[('state_tributacion','!=','procesando')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" attrs="{'invisible':[('state_tributacion','!=','recibido')]}"/>
-                        <label for="name" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" attrs="{'invisible':[('state_tributacion','not in',('enviado_error','conexion_error', 'error', 'consultar_error'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Borrador" attrs="{'invisible':['|', ('state','not in', ('draft')), ('type_document', '=', '')]}"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" invisible="state_tributacion != 'aceptado'"/>
+                        <label for="name" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" invisible="state_tributacion != 'rechazado'"/>
+                        <label for="name" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" invisible="state_tributacion != 'esperando'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" invisible="state_tributacion != 'enviado'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" invisible="state_tributacion != 'procesando'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" invisible="state_tributacion != 'recibido'"/>
+                        <label for="name" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" invisible="state_tributacion not in ('enviado_error','conexion_error', 'error', 'consultar_error')" />
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Borrador" invisible="state not in ('draft') or type_document == ''"/>
 
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" attrs="{'invisible':[('state_send_invoice','!=','aceptado')]}"/>
-                        <label for="name" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" attrs="{'invisible':[('state_send_invoice','!=','rechazado')]}"/>
-                        <label for="name" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" attrs="{'invisible':[('state_send_invoice','!=','esperando')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" attrs="{'invisible':[('state_send_invoice','!=','enviado')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" attrs="{'invisible':[('state_send_invoice','!=','procesando')]}"/>
-                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" attrs="{'invisible':[('state_send_invoice','!=','recibido')]}"/>
-                        <label for="name" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" attrs="{'invisible':[('state_send_invoice','not in',('enviado_error','conexion_error', 'error', 'consultar_error'))]}"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Aceptada" invisible="state_send_invoice != 'aceptado'"/>
+                        <label for="name" style="color:orange;font-size: 20px;float:right;border: 1px solid orange;padding:5px" string="Rechazada" invisible="state_send_invoice != 'rechazado'"/>
+                        <label for="name" style="color:blue;font-size: 20px;float:right;border: 1px solid blue;padding:5px" string="Esperando envio" invisible="state_send_invoice != 'esperando'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Enviado" invisible="state_send_invoice != 'enviado'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Procesando" invisible="state_send_invoice != 'procesando'"/>
+                        <label for="name" style="color:#006699;font-size: 20px;float:right;border: 1px solid #006699;padding:5px" string="Recibido" invisible="state_send_invoice != 'recibido'"/>
+                        <label for="name" style="color:red;font-size: 20px;float:right;border: 1px solid red;padding:5px" string="Error" invisible="state_send_invoice not in ('enviado_error','conexion_error', 'error', 'consultar_error')"/>
 
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Nota de Débito" attrs="{'invisible':[('type_document','not in',('02'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Nota de Crédito" attrs="{'invisible':[('type_document','not in',('03'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura" attrs="{'invisible':[('type_document','not in',('01'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura de Exportación" attrs="{'invisible':[('type_document','not in',('09'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Tiquete" attrs="{'invisible':[('type_document','not in',('04'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura de Compra" attrs="{'invisible':[('type_document','not in',('08'))]}"/>
-                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Comprobante Electrónico" attrs="{'invisible':[('type_document','not in',('05'))]}"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Nota de Débito" invisible="type_document not in ('02')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Nota de Crédito" invisible="type_document not in ('03')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura" invisible="type_document not in ('01')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura de Exportación" invisible="type_document not in ('09')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Tiquete" invisible="type_document not in ('04')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Factura de Compra" invisible="type_document not in ('08')"/>
+                        <label for="name" style="color:green;font-size: 20px;float:right;border: 1px solid green;padding:5px" string="Comprobante Electrónico" invisible="type_document not in ('05')"/>
 
                         <div>
                             
-                            <label for="number_electronic" string="Número electrónico:" style="font-size: 14px;" attrs="{'invisible':[('number_electronic', '=', False)]}" class="oe_inline"/>
+                            <label for="number_electronic" string="Número electrónico:" style="font-size: 14px;" invisible="not number_electronic" class="oe_inline"/>
                             
                             <field name="number_electronic" string="Número electrónico:" readonly="1" style="font-size: 14px;" class="oe_inline"/>
                             
@@ -120,52 +120,55 @@
                 </xpath>
                 <xpath expr="//field[@name='ref'][1]" position="attributes">
                     
-                    <attribute name="attrs">{'invisible':[('move_type', 'not in', ('in_invoice', 'in_receipt', 'in_refund'))], 'readonly':[('state', '!=', 'draft'), ('type_document', '=', '08')], 'required':[('type_document','=', '08'), ('state','=','draft')]}</attribute>
+                    <attribute name="invisible">move_type not in ('in_invoice', 'in_receipt', 'in_refund')</attribute>
+                    <attribute name="readonly">state != 'draft'</attribute>
+                    <attribute name="required">type_document == '08'</attribute>
                     
                 </xpath>
 
                 <field name="ref" position="after">
-                    <field name="payment_methods_id" attrs="{'readonly':[('state','!=','draft')], 'invisible':[('type_document','in', ('05', ''))], 'required':[('type_document','not in', ('05', ''))]}" options="{'no_create': True, 'no_open': True}"/>
-                    <field name="activity_type" attrs="{'readonly':[('state','!=','draft'), ('activity_type','!=', False)], 'invisible':[('type_document','in', ('05', ''))], 'required':[('type_document','not in', ('05', ''))]}" options="{'no_create': True, 'no_open': True}"/>
-                    <field name="type_document_selection" attrs="{'readonly':[('state','!=','draft')], 'invisible':[('move_type','not in', ('in_invoice', 'out_invoice'))]}" options="{'no_create': True, 'no_open': True}"/>
-                    <field name="currency_rate_save" invisible="1"/>
+                    <field name="payment_methods_id"  readonly="state != 'draft'" invisible="type_document in ('05', '')" required="type_document not in ('05', '')" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="activity_type" readonly="state != 'draft' or activity_type" invisible="type_document in ('05', '')" required="type_document not in ('05', '')" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="type_document_selection" readonly="state != 'draft' or activity_type" invisible="move_type not in ('in_invoice', 'out_invoice')" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="currency_rate_save" invisible="True"/>
                 </field>
 
                 <field name="invoice_date" position="attributes">
-                    
-                    <attribute name="attrs">{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt'))], 'readonly':['|', ('state', '!=', 'draft'), ('move_type','in', ('out_invoice', 'out_refund'))]}</attribute>
+
+                    <attribute name="invisible">move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt')</attribute>
+                    <attribute name="readonly">state != 'draft' or move_type in ('out_invoice', 'out_refund')</attribute>
                     
                 </field>
 
                 <page name="other_info" position="after">
-                    <page string="Facturación Electrónica" name="electronic_invoice" attrs="{'invisible':[('type_document','in',('05', ''))]}">
+                    <page string="Facturación Electrónica" name="electronic_invoice" invisible="type_document in ('05', '')">
 
                         <group string="Estado de envío">
 
-                            <field name="send_consult_order" invisible="1"/>
+                            <field name="send_consult_order" column_invisible="True"/>
                             
-                            <button colspan="2" name="decrease_send_consult_order" type="object" string="Ingresar en cola" attrs="{'invisible':['|', ('state_tributacion', 'in', ('aceptado', 'rechazado')), ('send_consult_order', '&lt;', 100)]}" help="Permite a la factura ser procesada de nuevo cuando ha excedido el límite de reprocesos"/>
+                            <button colspan="2" name="decrease_send_consult_order" type="object" string="Ingresar en cola" invisible="state_tributacion in ('aceptado', 'rechazado') or send_consult_order &lt; 100" help="Permite a la factura ser procesada de nuevo cuando ha excedido el límite de reprocesos"/>
 
                             <field name="date_issuance" readonly="1"/>
                             <field name="state_tributacion" string="Estado" readonly="1"/>
-                            <field name="fname_xml_comprobante" invisible="1" readonly="1"/>
+                            <field name="fname_xml_comprobante" column_invisible="True" readonly="1"/>
                             <field name="xml_comprobante" filename="fname_xml_comprobante" readonly="1"/>
-                            <field name="fname_xml_respuesta_tributacion" invisible="1" readonly="1"/>
+                            <field name="fname_xml_respuesta_tributacion" column_invisible="True" readonly="1"/>
                             <field name="xml_respuesta_tributacion" filename="fname_xml_respuesta_tributacion" readonly="1"/>
-                            <field name="electronic_invoice_return_message" readonly="1" attrs="{'invisible':[('electronic_invoice_return_message', '=', False)]}"/>
-                            <field name="type_document" invisible="1" force_save="1"/>
+                            <field name="electronic_invoice_return_message" readonly="1" invisible="not electronic_invoice_return_message"/>
+                            <field name="type_document" column_invisible="True" force_save="1"/>
                             
                         </group>
                         <group string="Documentos de referencia">
                             
-                            <field name="reference_document_ids" nolabel="0" widget="one2many_list" attrs="{'readonly':[('state','!=','draft')]}">
+                            <field name="reference_document_ids" nolabel="0" widget="one2many_list" readonly="state != 'draft'">
                                 
                                 <tree editable="bottom">
                                     
-                                    <field name="invoice_id" domain="[('partner_id', '=', parent.partner_id), ('state', '!=', 'draft'), ('move_type', 'in', ('out_invoice', 'out_refund', 'in_invoice'))]" attrs="{'required':[('external_document_id','=', False)]}" options="{'no_create': True, 'no_edit': True}" force_save="1"/>
-                                    <field name="external_document_id" domain="[('is_validate', '!=', False)]" attrs="{'required':[('invoice_id','=', False)]}" optional="hide" force_save="1"/>
-                                    <field name="type_reference_document_id" required='1' options="{'no_create': True, 'no_open': True}" force_save="1"/>
-                                    <field name="reference_code_id" required='1' options="{'no_create': True, 'no_open': True}" force_save="1"/>
+                                    <field name="invoice_id" domain="[('partner_id', '=', parent.partner_id), ('state', '!=', 'draft'), ('move_type', 'in', ('out_invoice', 'out_refund', 'in_invoice'))]" required="not external_document_id" options="{'no_create': True, 'no_edit': True}" force_save="1"/>
+                                    <field name="external_document_id" domain="[('is_validate', '!=', False)]" required="not invoice_id" optional="hide" force_save="1"/>
+                                    <field name="type_reference_document_id" required="1" options="{'no_create': True, 'no_open': True}" force_save="1"/>
+                                    <field name="reference_code_id" required="1" options="{'no_create': True, 'no_open': True}" force_save="1"/>
                                     <field name="reference_reason" force_save="1"/>
                                     
                                 </tree>
@@ -175,20 +178,20 @@
                         </group>
                         <group string="Datos adicionales">
                             
-                            <field name="special_tags_lines" nolabel="0" widget="one2many_list" attrs="{'readonly':[('state','!=','draft')]}">
+                            <field name="special_tags_lines" nolabel="0" widget="one2many_list" readonly="state != 'draft'">
                                 
                                 <tree editable="bottom">
                                     
                                     <field name="content_label" readonly="1" force_save="1"/>
-                                    <field name="content" force_save="1" attrs="{'required':[('required' ,'=', True)], 'readonly':[('read_only_content' ,'=', True)]}" />
-                                    <field name="required" invisible="1"/>
-                                    <field name="element" force_save="1" invisible="0" required='1' attrs="{'readonly':[('read_only' ,'=', True)]}"/>
-                                    <field name="code" force_save="1" invisible="0" attrs="{'readonly':[('read_only' ,'=', True)]}"/>
-                                    <field name="read_only" invisible="1"/>
-                                    <field name="read_only_content" invisible="1"/>
-                                    <field name="python_code" invisible="1"/>
-                                    <field name="type_add" invisible="1"/>
-                                    <field name="rel_id" invisible="1"/>
+                                    <field name="content" force_save="1" required="required" readonly="read_only_content"/>
+                                    <field name="required" column_invisible="True"/>
+                                    <field name="element" force_save="1" invisible="0" required="1" readonly="read_only"/>
+                                    <field name="code" force_save="1" invisible="0" readonly="read_only"/>
+                                    <field name="read_only" column_invisible="True"/>
+                                    <field name="read_only_content" column_invisible="True"/>
+                                    <field name="python_code" column_invisible="True"/>
+                                    <field name="type_add" column_invisible="True"/>
+                                    <field name="rel_id" column_invisible="True"/>
                                     
                                 </tree>
                                 
@@ -197,12 +200,12 @@
                         </group>
                         <group string="Documentos Adjuntos">
                             
-                            <field name="invoice_attachment_ids" widget="one2many_list" nolabel="0" attrs="{'readonly':[('state','!=','draft')]}">
+                            <field name="invoice_attachment_ids" widget="one2many_list" nolabel="0" readonly="state != 'draft'">
                                 
                                 <tree>
                                     
                                     <field name="email_attachment" filename="fname_email_attachment" widget="binary"/>
-                                    <field name="fname_email_attachment" invisible="1"/>
+                                    <field name="fname_email_attachment" column_invisible="True"/>
                                     
                                 </tree>
                                 
@@ -213,7 +216,7 @@
                                         <group>
                                             
                                             <field name="email_attachment" filename="fname_email_attachment" widget="binary" required="1"/>
-                                            <field name="fname_email_attachment" invisible="1"/>
+                                            <field name="fname_email_attachment" column_invisible="True"/>
                                             
                                         </group>
                                         
@@ -226,14 +229,14 @@
                         </group>
                         
                     </page>
-                    <page string="Comprobante Electrónico" attrs="{'invisible':['|', ('type_document','not in', ('05', '')), ('move_type','=', 'entry')]}">
+                    <page string="Comprobante Electrónico" invisible="type_document not in ('05', '') or move_type == 'entry'">
                         
                         <group>
                             <group>
                                 
-                                <field name="state_send_invoice" readonly="1" invisible="1" force_save="1"/>
-                                <field name="receiver_message_id" domain="[('partner_id','=',partner_id), ('invoice_id','=', False)]" attrs="{'readonly': [('state', '!=', 'draft')]}" context="{'from_invoice': True, 'default_invoice_id': id}" options="{'create_edit': true}"/>
-                                <field name="not_validate_totals" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="state_send_invoice" readonly="1" column_invisible="True" force_save="1"/>
+                                <field name="receiver_message_id" domain="[('partner_id','=',partner_id), ('invoice_id','=', False)]" readonly="state != 'draft'" context="{'from_invoice': True, 'default_invoice_id': id}" options="{'create_edit': true}"/>
+                                <field name="not_validate_totals" readonly="state != 'draft'"/>
                                 <field name="amount_tax_electronic_invoice" string="Impuestos" readonly ="1" force_save="1"/>
                                 <field name="amount_total_electronic_invoice" string="Total" readonly ="1" force_save="1"/>
                                 
@@ -245,8 +248,8 @@
 
                 <xpath expr="//field[@name='amount_residual']" position="before">
                     
-                    <field name="amount_tax_electronic_invoice" attrs="{'invisible':[('type_document','not in', ('05'))]}" readonly ="1" force_save="1"/>
-                    <field name="amount_total_electronic_invoice" attrs="{'invisible':[('type_document','not in', ('05'))]}" readonly ="1" force_save="1"/>
+                    <field name="amount_tax_electronic_invoice" invisible="type_document not in ('05')" readonly ="1" force_save="1"/>
+                    <field name="amount_total_electronic_invoice" invisible="type_document not in ('05')" readonly ="1" force_save="1"/>
                     
                 </xpath>
 
@@ -265,7 +268,7 @@
                 
                 <xpath expr="//field[@name='line_ids']//tree//field[@name='discount_date']" position="after">
                     
-                    <field name="discount_note" invisible="1"/>
+                    <field name="discount_note" column_invisible="True"/>
                     
                 </xpath>
 

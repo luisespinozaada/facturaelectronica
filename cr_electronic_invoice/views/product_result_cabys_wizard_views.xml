@@ -14,8 +14,8 @@
                             </group>
                             <group>
                                 <div colspan="2" class="o_row" name="div_search_cabys">
-                                    <field name="product_name" class="oe_inline" style="font-size: 20px" attrs="{'invisible': [('type_search', '!=', 'by_name')]}" placeholder="jugo de tomate"/>
-                                    <field name="code" class="oe_inline" style="font-size: 20px" attrs="{'invisible': [('type_search', '!=', 'by_code')]}" placeholder="8882700000000"/>
+                                    <field name="product_name" class="oe_inline" style="font-size: 20px" invisible="type_search != 'by_name'" placeholder="jugo de tomate"/>
+                                    <field name="code" class="oe_inline" style="font-size: 20px" invisible="type_search != 'by_code'" placeholder="8882700000000"/>
                                     <button name="search_cabys" string="Buscar" type="object" icon="fa-search" class="oe_link oe_inline"/>
                                 </div>
                             </group>

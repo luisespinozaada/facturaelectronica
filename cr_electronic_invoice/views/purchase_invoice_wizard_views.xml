@@ -12,11 +12,11 @@
                             En cada proveedor es posible configurar un producto por defecto en la pestaña “Facturación electrónica”, esto permitirá rellenar las líneas con un producto genérico y una cuenta contable.
                         </div>
                         <group>
-                            <field name="line_ids" nolabel="1" widget="one2many_list">
+                            <field name="line_ids" nolabel="0" widget="one2many_list">
                                 <tree editable="bottom" delete="0" create="0">
                                     <field name="company_id" invisible="1"/>
                                     <field name="detail" readonly="1"/>
-                                    <field name="product_id" required="1" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                                    <field name="product_id" required="0" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
                                     <field name="account_id" required="1" domain="[('deprecated','=',False)]"/>
                                 </tree>
                             </field>

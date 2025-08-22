@@ -31,6 +31,8 @@ class ProductTemplateElectronic(models.Model):
 	@api.constrains('cabys_code', 'categ_id', 'sale_ok')
 	def _check_required_cabys(self):
 		for rec in self:
+			if rec.can_be_expensed:
+				continue
 			if rec.sale_ok and not rec.get_cabys_code():
 				raise ValidationError("Por favor ingrese un código cabys en el producto o categoría")
 
@@ -44,6 +46,8 @@ class ProductTemplateElectronic(models.Model):
 	@api.constrains('property_account_income_id', 'categ_id', 'sale_ok')
 	def _check_property_account_income_id(self):
 		for rec in self:
+			if rec.can_be_expensed:
+				continue
 			if rec.sale_ok and not rec.property_account_income_id and not rec.categ_id.property_account_income_categ_id:
 				raise ValidationError("Por favor ingrese una cuenta en el campo 'Cuenta de ingresos' en el producto o categoría")
 
@@ -51,6 +55,9 @@ class ProductTemplateElectronic(models.Model):
 	def _check_type_uom_id(self):
 		for record in self:
 			# Se validan las unidades de medida de Servicios
+			if record.can_be_expensed:
+				if record.type == 'service':
+					continue
 			if record.sale_ok and record.type and record.uom_id:
 				if record.type == 'service':
 					if record.uom_id.code not in uom_service:

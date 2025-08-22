@@ -3,7 +3,6 @@
 #	Odoo Proprietary License v1.0
 #	Copyright (c) 2019 Delfix Tecnosoluciones S.A. (http://www.delfixcr.com) All Rights Reserved.
 ##############################################################################
-
 import json
 import requests
 import logging
@@ -28,9 +27,72 @@ class InvoiceLineElectronic(models.Model):
 	discount_note = fields.Char(string="Nota de descuento", required=False, help="Naturaleza del descuento, si se deja vacío se enviara por defecto: Descuento comercial", size=80)
 
 
+class AccountInvoiceSendElectronic(models.TransientModel):
+	_inherit = "account.move.send"
+
+	@api.model
+	def _process_send_and_print(self, moves, wizard=None, allow_fallback_pdf=False, **kwargs):
+		from_cron = not wizard
+		moves_data = {
+			move: {
+				**(move.send_and_print_values if not wizard else wizard._get_wizard_values()),
+				**self._get_mail_move_values(move, wizard),
+			}
+			for move in moves
+		}
+
+		# Generate all invoice documents.
+		self._generate_invoice_documents(moves_data, allow_fallback_pdf=allow_fallback_pdf)
+
+		# Manage errors.
+		errors = {move: move_data for move, move_data in moves_data.items() if move_data.get('error')}
+		if errors:
+			self._hook_if_errors(errors, from_cron=from_cron, allow_fallback_pdf=allow_fallback_pdf)
+
+		# Fallback in case of error.
+		errors = {move: move_data for move, move_data in moves_data.items() if move_data.get('error')}
+		if allow_fallback_pdf and errors:
+			self._generate_invoice_fallback_documents(errors)
+			
+		# Update send and print values of moves
+		for move, move_data in moves_data.items():
+			if from_cron and move_data.get('error'):
+				move.send_and_print_values = {'error': True}
+			else:
+				move.send_and_print_values = False
+
+		to_download = {move: move_data for move, move_data in moves_data.items() if move_data.get('download')}
+		if to_download:
+			attachment_ids = []
+			for move, move_data in to_download.items():
+				attachment_ids += self._get_invoice_extra_attachments(move).ids or move_data.get('proforma_pdf_attachment').ids
+			if attachment_ids:
+				if kwargs.get('bypass_download'):
+					return attachment_ids
+				return self._download(attachment_ids, to_download)
+
+		return {'type': 'ir.actions.act_window_close'}
+		
+	def action_send_and_print(self, force_synchronous=False, allow_fallback_pdf=False, **kwargs):
+		for move in self.move_ids:
+			_logger.critical(move.name)
+			invoices = self.env['account.move'].search([
+				('name', '=', move.name),
+				('state_tributacion', '=', 'aceptado'),
+			])
+			_logger.critical(move.name)
+			for inv in invoices:			
+				inv.send_email_out_invoice(inv, manual_send=True)
+		
+		return super(AccountInvoiceSendElectronic, self).action_send_and_print(
+            force_synchronous=force_synchronous,
+            allow_fallback_pdf=allow_fallback_pdf,
+            **kwargs
+        )
+    
 class AccountInvoiceElectronic(models.Model):
 	_inherit = "account.move"
-
+        
 	def _get_default_type_document_selection(self):
 		type_document = self._context.get('type_document', False)
 		if type_document:
@@ -38,6 +100,15 @@ class AccountInvoiceElectronic(models.Model):
 				return self.env['type.document.selection'].search([('code', '=', '02')], limit=1)
 		return False
 
+	def _get_mail_template(self):
+		"""
+		:return: the correct mail template based on the current move type
+		"""
+		return (
+			'account.email_template_edi_credit_note'
+			if all(move.move_type == 'out_refund' for move in self)
+			else 'cr_electronic_invoice.email_template_payment_invoice'
+		)
 	def _get_default_activity_type(self):
 		company = self.env.company
 		if company and company.activity_type:
@@ -726,6 +797,7 @@ class AccountInvoiceElectronic(models.Model):
 	# Se obtienen los documentos adjuntos para el correo electronico
 	def _get_attachments_ids(self, inv):
 		attachments_xml = []
+		inv_name = ''
 		# Comprobante
 		attachment = self.env['ir.attachment'].sudo().search([
 			('res_model', '=', 'account.move'),
@@ -744,15 +816,16 @@ class AccountInvoiceElectronic(models.Model):
 		if attachment:
 			attachments_xml.append(attachment.id)
 
+		_logger.warning("Self name: %s", inv.name)
 		if '/' in inv.name:
-			inv.name = inv.name.replace('/', '_')
+			inv_name = inv.name.replace('/', '_')
 			
 		# Se extrae el pdf de la factura
 		type_invoice_name = self.get_type_name_pdf(inv)
 		attachment_pdf = self.env['ir.attachment'].search([
 			('res_model', '=', 'account.move'),
 			('res_id', '=', inv.id),
-			('name', '=', inv.name + '.pdf'),
+			('name', '=', inv_name + '.pdf'),
 		], limit=1)
 		
 		#('name', '=', type_invoice_name + str(inv.number_electronic) + '.pdf')
@@ -796,9 +869,12 @@ class AccountInvoiceElectronic(models.Model):
 
 			if emails and (not partner_id.not_send_mail_fe or manual_send):
 				# Se carga la plantilla para el correo electronico
-				email_template = inv.company_id.template_email_fe
-				if not email_template:
-					email_template = self.env.ref('account.email_template_edi_invoice', False)
+				if inv.move_type == 'out_refund':
+					email_template = self.env.ref('account.email_template_edi_credit_note', False)
+				else:
+					email_template = inv.company_id.template_email_fe
+					if not email_template:
+						email_template = self.env.ref('cr_electronic_invoice.email_template_payment_invoice', False)
 
 				attachments_xml = self._get_attachments_ids(inv)
 				email_values['attachment_ids'] = [(6, 0, attachments_xml)]
@@ -1043,14 +1119,7 @@ class AccountInvoiceElectronic(models.Model):
 				if inv.move_type == 'out_invoice' or inv.move_type == 'out_refund' or inv.type_document == '08':
 
 					if not inv.payment_methods_id:
-						pos_order = self.env['pos.order'].search([('name', '=', inv.ref)])
-						if pos_order:
-							payment_method = pos_order.payment_ids.mapped('payment_method_id.name')
-							if payment_method:
-								payment = self.env['payment.methods'].search([('name', '=', payment_method[0])])
-								inv.payment_methods_id = payment.id
-							else:
-								raise UserError('Error de Facturación Electrónica\nMétodo de Pago requerido')
+						raise UserError('Error de Facturación Electrónica\nMétodo de Pago requerido')
 
 					# Se valida que si tiene cedula o tipo de identificaion de un error de relcion
 					if partner_id.identification_id or partner_id.ref:
@@ -1257,8 +1326,8 @@ class AccountInvoiceElectronic(models.Model):
 					'uid': inv._context.get('uid', False),
 				}
 				
-				pdf = inv.company_id.report_invoice.with_context(context)._render_qweb_pdf(inv.company_id.report_invoice.id)
-				_logger.info("ESTO ES EL PDF->>>>>>>>%s", pdf[1])
+				pdf = self.env['ir.actions.report'].with_context(context)._render_qweb_pdf(inv.company_id.report_invoice.id, [inv.id])
+				_logger.critical("ESTO ES EL PDF->>>>>>>>%s", pdf[0])
 
 				base64_pdf = base64.b64encode(pdf[0])
 				type_invoice_name = self.get_type_name_pdf(inv)
@@ -1266,14 +1335,14 @@ class AccountInvoiceElectronic(models.Model):
 				attachment_name = type_invoice_name + inv.number_electronic
 				
 				# Se crea el reporte pdf
-				"""self.env['ir.attachment'].create({
+				self.env['ir.attachment'].create({
 					'name': attachment_name + '.pdf',
 					'type': 'binary',
 					'datas': base64_pdf,
 					'res_model': inv._name,
 					'res_id': inv.id,
 					'mimetype': 'application/pdf'
-				})"""
+				})
 
 				inv.state_tributacion = 'esperando'
 
@@ -1525,7 +1594,6 @@ class AccountInvoiceElectronic(models.Model):
 			totalserviciogravado = 0.0
 			totalservicioexento = 0.0
 			totalmercaderiagravado = 0.0
-			productoserv = 0.0
 			totalmercaderiaexento = 0.0
 			totalservexonerado = 0.0
 			totalmercexonerada = 0.0
@@ -1552,12 +1620,6 @@ class AccountInvoiceElectronic(models.Model):
 					tax_iva = list()
 					tax_ids = list()
 					price_include_tax = 0
-
-					if inv_line.product_id.check_propina:
-						total_otros_cargos += inv_line.price_subtotal
-						productoserv += total_otros_cargos
-						is_charge_line = True
-                        
 					for tax_id in inv_line.tax_ids:
 						if tax_id.price_include:
 							price_include_tax += tax_id.amount
@@ -1694,17 +1756,11 @@ class AccountInvoiceElectronic(models.Model):
 							totalserviciogravado += m_s_gravado
 							totalservexonerado += m_s_exonerado
 							totalservicioexento += m_s_exento
-							
-							if inv_line.product_id.check_propina:
-								totalserviciogravado -= productoserv
 						else:
 							# Mercancias
 							totalmercaderiagravado += m_s_gravado
 							totalmercexonerada += m_s_exonerado
 							totalmercaderiaexento += m_s_exento
-							
-							if inv_line.product_id.check_propina:
-								totalmercaderiagravado -= productoserv
 
 						impuesto_neto = standard_tools.round_decimal(iva_acumulado - total_exoneracion_line, 5)
 
@@ -1990,28 +2046,27 @@ class AccountInvoiceElectronic(models.Model):
 				_logger.info('\n---------------------------------\nError de FE: \n' + str(sys.exc_info()) + '\n---------------------------------\n')
 			inv.electronic_invoice_return_message = 'Error interno de odoo: ' + str(sys.exc_info())  # Obtiene errores de python
 			inv.state_tributacion = 'conexion_error'
-
+        
 	# Override
-	def action_send_and_print(self):
-		# El método Original provoca un BUG con los adjuntos y los mescla entre facturas
+	# def action_send_and_print(self):
+	# 	# El método Original provoca un BUG con los adjuntos y los mescla entre facturas
+	# 	template = self.env.ref(self._get_mail_template(), raise_if_not_found=False)
+	# 	invoices = self.env['account.move'].search([
+	# 		('id', 'in', self.ids),
+	# 		('state_tributacion', '=', 'aceptado'),
+	# 	])
 
-		invoices = self.env['account.move'].search([
-			('id', 'in', self.ids),
-			('state_tributacion', '=', 'aceptado'),
-		])
-
-		for inv in invoices:			
-			inv.send_email_out_invoice(inv, manual_send=True)
-
-		return {
-			'type': 'ir.actions.client',
-			'tag': 'display_notification',
-			'params': {
-				'title': 'Correo Electrónico',
-				'message': 'Facturas con estado "Aceptado" fueron enviadas ',
-				'sticky': False,
-			}
-		}
+	# 	for inv in invoices:			
+	# 		inv.send_email_out_invoice(inv, manual_send=True)
+	# 	return {
+	# 		'type': 'ir.actions.client',
+	# 		'tag': 'display_notification',
+	# 		'params': {
+	# 			'title': 'Correo Electrónico',
+	# 			'message': 'Facturas con estado "Aceptado" fueron enviadas ',
+	# 			'sticky': False,
+	# 		}
+	# 	}
 
 	def action_debit_note(self):
 		action = self.sudo().env.ref('cr_electronic_invoice.action_debit_note_wizard').read()[0]

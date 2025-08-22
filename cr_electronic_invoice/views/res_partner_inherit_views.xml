@@ -24,10 +24,10 @@
                     <field name="commercial_name"/>
                 </xpath>
                 <xpath expr="//templates//field[@name='display_name']/.." position="after">
-                    <div class="oe_inline" name="commercial_name_div" attrs="{'invisible': [('commercial_name','=', False)]}">
+                    <div class="oe_inline" name="commercial_name_div" invisible="not commercial_name">
                         <field name="commercial_name"/>
                     </div>
-                    <div class="oe_inline" name="ref_div" attrs="{'invisible': [('ref','=', False)]}">
+                    <div class="oe_inline" name="ref_div" invisible="not ref">
                         <span>Cédula: </span>
                         <field string="Cédula" name="ref"/>
                     </div>
@@ -73,8 +73,8 @@
 
                 <!-- Contactos y direcciones-->
                 <xpath expr="//field[@name='child_ids']//form//field[@name='name']" position="after">
-                    <field name="identification_id" widget="selection" attrs="{'invisible': [('type', 'in', ('delivery', 'private'))]}"/>
-                    <field name="ref" string="Cédula" help="Sin espacios ni guiones, Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - 11 a 12 dígitos, NITE - 10 dígitos, Extranjero - 10 a 20 dígitos" attrs="{'invisible': [('type', 'in', ('delivery', 'private'))]}"/>
+                    <field name="identification_id" widget="selection" invisible="type in ('delivery', 'private')"/>
+                    <field name="ref" string="Cédula" help="Sin espacios ni guiones, Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - 11 a 12 dígitos, NITE - 10 dígitos, Extranjero - 10 a 20 dígitos" invisible="type in ('delivery', 'private')"/>
                 </xpath>
 
                 <xpath expr="//field[@name='child_ids']//form//label[@for='street']" position="attributes">
@@ -90,30 +90,30 @@
 
                     <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" />
                     <field name="state_id" string="Provincia" class="o_address_state" placeholder="Provincia" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
-                    <field name="city" placeholder="City" class="o_address_city" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)], 'invisible': [('country_code', '=', 'CR')]}"/>
-                    <field name="county_id" class="o_address_state" placeholder="Cantón" domain="[('state_id', '=', state_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="district_id" placeholder="Distrito" domain="[('county_id', '=', county_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="neighborhood_id" placeholder="Barrio" domain="[('district_id', '=', district_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" attrs="{'readonly': ['|', ('district_id', '!=', False), '&amp;', ('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
-                    <field name="street" string="Dirección exacta" placeholder="Dirección exacta" class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" />
-                    <field name="street2" string="Otras señas" placeholder="Otras señas" class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" />
+                    <field name="city" placeholder="City" class="o_address_city" readonly="type == 'contact' and not parent_id" invisible="country_code == 'CR'"/>
+                    <field name="county_id" class="o_address_state" placeholder="Cantón" domain="[('state_id', '=', state_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" invisible="country_code != 'CR'"/>
+                    <field name="district_id" placeholder="Distrito" domain="[('county_id', '=', county_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" invisible="country_code != 'CR'"/>
+                    <field name="neighborhood_id" placeholder="Barrio" domain="[('district_id', '=', district_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" invisible="country_code != 'CR'"/>
+                    <field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" readonly="district_id != False or (type == 'contact' and parent_id)"/>
+                    <field name="street" string="Dirección exacta" placeholder="Dirección exacta" class="o_address_street" readonly="type == 'contact' and parent_id"/>
+                    <field name="street2" string="Otras señas" placeholder="Otras señas" class="o_address_street" readonly="type == 'contact' and parent_id"/>
                 </xpath>
 
                 <!-- Contactos y direcciones-->
 
                 <xpath expr="//field[@name='type']/.." position="after">
-                    <field name="type" attrs="{'invisible': [('is_company','=', True)], 'required': [('is_company','!=', True)], 'readonly': [('user_ids', '!=', [])]}" class="font-weight-bold"/>
-                    <field name="identification_id" widget="selection" attrs="{'invisible': [('type', 'in', ('delivery', 'private'))]}"/>
-                    <field name="ref" string="Cédula" help="Sin espacios ni guiones, Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - 11 a 12 dígitos, NITE - 10 dígitos, Extranjero - 10 a 20 dígitos" attrs="{'invisible': [('type', 'in', ('delivery', 'private'))]}"/>
-                    <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
-                    <field name="state_id" string="Provincia" class="o_address_state" placeholder="Provincia" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
-                    <field name="city" placeholder="City" class="o_address_city" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)], 'invisible': [('country_code', '=', 'CR')]}"/>
-                    <field name="county_id" class="o_address_state" placeholder="Cantón" domain="[('state_id', '=', state_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="district_id" placeholder="Distrito" domain="[('county_id', '=', county_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="neighborhood_id" placeholder="Barrio" domain="[('district_id', '=', district_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" attrs="{'invisible': [('country_code', '!=', 'CR')]}"/>
-                    <field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" attrs="{'readonly': ['|', ('district_id', '!=', False), '&amp;', ('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
-                    <field name="street" string="Dirección exacta" placeholder="Dirección exacta" class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" />
-                    <field name="street2" string="Otras señas" placeholder="Otras señas" class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" />
+                    <field name="type" invisible="is_company" required="not is_company" readonly="user_ids != []" class="font-weight-bold"/>
+                    <field name="identification_id" widget="selection" invisible="type in ('delivery', 'private')"/>
+                    <field name="ref" string="Cédula" help="Sin espacios ni guiones, Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - 11 a 12 dígitos, NITE - 10 dígitos, Extranjero - 10 a 20 dígitos" invisible="type in ('delivery', 'private')"/>
+                    <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" readonly="type == 'contact' and parent_id"/>
+                    <field name="state_id" string="Provincia" class="o_address_state" placeholder="Provincia" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" readonly="type == 'contact' and parent_id" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                    <field name="city" placeholder="City" class="o_address_city" readonly="type == 'contact' and parent_id" invisible="country_code == 'CR'"/>
+                    <field name="county_id" class="o_address_state" placeholder="Cantón" domain="[('state_id', '=', state_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" invisible="country_code != 'CR'"/>
+                    <field name="district_id" placeholder="Distrito" domain="[('county_id', '=', county_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}" invisible="country_code != 'CR'"/>
+                    <field name="neighborhood_id" placeholder="Barrio" domain="[('district_id', '=', district_id)]" options="{'no_open': 1,'no_create': 1, 'no_edit': 1}"  invisible="country_code != 'CR'"/>
+                    <field name="zip" force_save="1" placeholder="ZIP" string="Código postal" class="o_address_zip" readonly="district_id != False or (type == 'contact' and parent_id)"/>
+                    <field name="street" string="Dirección exacta" placeholder="Dirección exacta" class="o_address_street" readonly="type == 'contact' and parent_id"/>
+                    <field name="street2" string="Otras señas" placeholder="Otras señas" class="o_address_street" readonly="type == 'contact' and parent_id"/>
                 </xpath>
 
                 <field name="function" position="after">
@@ -140,8 +140,8 @@
                                 <field name="payment_methods_id"/>
                                 <field name="export_invoice"/>
                                 <field name="purchase_invoice" />
-                                <field name="activity_types" widget="many2many_tags" attrs="{'invisible': [('purchase_invoice', '=', False)]}"/>
-                                <field name="activity_type" attrs="{'invisible': [('purchase_invoice', '=', False)]}" />
+                                <field name="activity_types" widget="many2many_tags" invisible="not purchase_invoice"/>
+                                <field name="activity_type" invisible="not purchase_invoice"/>
                                 <field name="is_special_taxpayer" />
                                 <field name="not_send_mail_fe" />
                             </group>
@@ -150,11 +150,11 @@
                                 <field name="product_id_electronic_voucher" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
                             </group>
                         </group>
-                        <group string="Contribuyente especial" groups="account.group_account_invoice" attrs="{'invisible':[('is_special_taxpayer','!=', True)]}">
+                        <group string="Contribuyente especial" groups="account.group_account_invoice" invisible="not is_special_taxpayer">
                             <field name="special_tags_lines" nolabel="1" widget="one2many_list" >
                                 <tree editable="bottom">
                                     <field name="element" required="1" help="Etiqueta solicitada por el cliente para su lectura "/>
-                                    <field name="code" help="Código que provee el cliente que será utilizado para identificar el elemento. Ejemplo final en el XML: &lt;OtroTexto codigo='WMNumeroOrden'&gt;" placeholder="WMNumeroOrden" attrs="{'required': [('element', '=', 'CompraEntrega')]}"/>
+                                    <field name="code" help="Código que provee el cliente que será utilizado para identificar el elemento. Ejemplo final en el XML: &lt;OtroTexto codigo='WMNumeroOrden'&gt;" placeholder="WMNumeroOrden" required="element == 'CompraEntrega'"/>
                                     <field name="read_only" help="Los campos 'Elemento' y 'Código Tecnico' se tornan no editables en facturas"/>
                                     <field name="content_label" required="1" help="Nombre a mostrar en facturas referente al contenido solicitado. Este nombre es solo visual para orientación del colaborador sobre que dato se solicita" placeholder="Número de orden"/>
                                     <field name="content" help="Dato predefinido. Ejemplo final en el xml: &lt;OtroTexto codigo='WMNumeroOrden'&gt;7700356541&lt;/OtroTexto&gt;"/>

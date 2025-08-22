@@ -10,5 +10,3 @@ invoice_tax_type_8,IVA Regimen de Bienes Usados (Factor),08,True
 invoice_tax_type_9,Impuesto Especifico al cemento,12,True
 invoice_tax_type_10,Sin Impuesto del IVA (Exento) (No se envía el nodo Impuesto),00,True
 invoice_tax_type_99,Otros,99,True
-
-
