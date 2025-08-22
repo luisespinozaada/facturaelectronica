@@ -1,0 +1,3707 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cr_electronic_invoice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-28 14:32+0000\n"
+"PO-Revision-Date: 2023-04-28 14:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_bank_statement_line__state_tributacion
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_move__state_tributacion
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_payment__state_tributacion
+msgid ""
+"\n"
+"\t*Aceptado: La factura fue procesada correctamente por el MH.\n"
+"\n"
+"\t*Rechazado: La factura no fue aceptada por MH y se debe corregir de acuerdo al motivo de rechazo con una NC o ND.\n"
+"\t\n"
+"\t*No encontrado: Estado temporal, ocurrió un error en MH y el documento no es encontrado, se procederá a reintentar el reenvio de la factura después de 15 minutos.\n"
+"\t\n"
+"\t*Error: Estado temporal, ocurrió un error desconocido, se procederá a reintentar el reenvio de la factura después de 15 minutos.\n"
+"\t\n"
+"\t*Recibido: El MH recibe el documento pero todavía no lo ha procesado.\n"
+"\t\n"
+"\t*Procesando: El MH se encuentra procesando el mensaje de respuesta.\n"
+"\t\n"
+"\t*Enviado: El sistema envio la FE exitosamente.\n"
+"\t\n"
+"\t*Error al enviar: Estado temporal, hay un error o dato faltante en la factura, se procederá a reintentar el reenvio de la factura después de 15 minutos.\n"
+"\t\n"
+"\t*Fallo conexión con MH: El MH no se encuentra disponible y no se puede establecer una conexión.\n"
+"\t\n"
+"\t*Esperando envío: La factura fue válida y preparada para el envió al MH.\n"
+"\t\n"
+"\t*Error al consultar: Estado temporal, ocurre un error al consultar la factura, se procederá a reintentar la consulta de la factura después de 15 minutos.\n"
+"\t\n"
+"\t*Validando firma: Estado temporal, error de procesamiento de MH por el cual rechaza la FE, se procederá a consultar la factura después de 15 minutos.\n"
+"\t\n"
+"\t**Si los estados de error persisten o un estado como esperando envio, procesando, etc permanece estático por mucho tiempo,\n"
+"\tpor favor contacte a soporte técnico.\n"
+"\n"
+"\t"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__purchase_percentage
+msgid ""
+"\n"
+"\tLas exoneraciones comúnmente tienen 13 puntos de exoneración.\n"
+"\n"
+"\tEjemplos:\n"
+"\n"
+"\tPuntos = 1 ---- Impuesto a exonerar = 13% ---- Impuesto aplicar = 12%\n"
+"\tPuntos = 2 ---- Impuesto a exonerar = 13% ---- Impuesto aplicar = 11%\n"
+"\tPuntos = 4 ---- Impuesto a exonerar = 13% ---- Impuesto aplicar = 9%\n"
+"\tPuntos = 13 ---- Impuesto a exonerar = 13% ---- Impuesto aplicar = 0%\n"
+"\n"
+"\tEjemplos con tarifas:\n"
+"\n"
+"\tPuntos = 13 ---- Impuesto a exonerar = Tarifa Reducida 1% ---- Impuesto aplicar = 0%\n"
+"\tPuntos = 13 ---- Impuesto a exonerar = Tarifa Reducida 2% ---- Impuesto aplicar = 0%\n"
+"\tPuntos = 13 ---- Impuesto a exonerar = Tarifa Reducida 4% ---- Impuesto aplicar = 0%\n"
+"\n"
+"\tSi se desea facturar a una universidad u organización exonerada por ley, se debe utilizar la tarifa que corresponda, \n"
+"por lo que no necesitan documento de exoneración, por lo tanto el campo “Documento de Exoneración” debe ser vacío. \n"
+"Sin embargo si desea facturar al 0% si es necesario el documento de Exoneración.\n"
+"\t"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__frm_ws_ambiente
+msgid ""
+"*Deshabilitado: No se envían Facturas a MH \n"
+" *Pruebas: Se envían Facturas a MH pero no tiene validez para fines tributarios \n"
+" *Producción: Se envían Facturas a MH y tiene validez para fines tributarios"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__currency_used
+msgid ""
+"*Utiliza tasas de cambio: la moneda CRC = 1 y USD = 0.001724\n"
+"\t*No utiliza tasas de cambio: la moneda CRC = 580 y USD = 1"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "--&gt;"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_journal_inherit_form
+msgid "00001"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_journal_inherit_form
+msgid "001"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+msgid "00:00:00"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.cr_electronic_product_category_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+msgid "0119500000100"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+msgid "13"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_activity_code_form
+msgid "741203"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+msgid "8882700000000"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "<b>Advertencia: </b>El día de hoy, tiene"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.cr_electronic_product_category_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+msgid "<i class=\"fa fa-search\"/> Buscar Cabys (Sitio Web)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:mail.template,body_html:cr_electronic_invoice.template_expiration_date_p12
+msgid ""
+"<p>Estimado cliente <span t-out=\"object.name\"/>,</p>\n"
+"\n"
+"                <p>\n"
+"                Se le informa que el certificado (Archivo .p12) de Facturación Electrónica utilizado para la firma electrónica de sus comprobantes está por vencer, por favor realice la actualización del archivo lo más pronto posible.\n"
+"                </p>\n"
+"                <p>\n"
+"                Fecha de expiración de Llave Criptográfica: <strong t-out=\"object.expiration_date_p12\"/>\n"
+"                </p>\n"
+"                \n"
+"                <p>\n"
+"                Nota: Si el certificado vence, todas las facturas firmadas serán rechazadas por el Ministerio de Hacienda. \n"
+"                </p>\n"
+"\n"
+"                <p>Gracias</p>\n"
+"                \n"
+"                <p style=\"font-size:10px;\">Este correo electrónica es generado automáticamente por una revisión mensual del sistema, si presenta alguna duda sobre el proceso, por favor contacte a <a href=\"mailto:soporte@delfixcr.com\">soporte@delfixcr.com</a> </p>\n"
+"                \n"
+"            "
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:mail.template,body_html:cr_electronic_invoice.template_electronic_voucher_supplier
+msgid ""
+"<p>Estimado proveedor <span t-out=\"object.partner_id.name\"/>,</p>\n"
+"\n"
+"                <p>Hemos tramitado en nuestro sistema su documento electrónico número: <span t-out=\"object.number_electronic\"/></p>\n"
+"\n"
+"                <p>Nuestra respuesta es: <strong t-out=\"object.get_state_invoice_partner_string()\"/>.</p>\n"
+"\n"
+"                <t t-if=\"object.reason_rejection\">\n"
+"                    <p>Detalle: <span t-out=\"object.reason_rejection\"/></p>\n"
+"                </t>\n"
+"\n"
+"                <p>Se adjunta el comprobante XML de respuesta validado por el Ministerio de Hacienda.</p>\n"
+"\n"
+"                <p>Gracias.</p>\n"
+"            "
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_line_wizard_tree
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_exoneration_wizard
+msgid "<span>%</span>"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_kanban
+msgid "<span>Cédula: </span>"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.report_saleorder_document
+msgid "<strong>Total bruto</strong>"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_create_exoneration_wizard
+msgid "AL-00125155-19"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_invoice_send
+msgid "Account Invoice Send"
+msgstr "Enviar Factura"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Revocación de movimiento en cuenta"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_invoice_partner__2
+msgid "Aceptacion parcial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Aceptada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__aceptado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__aceptado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_invoice_partner__1
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__aceptado
+msgid "Aceptado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__not_validate_totals
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__not_validate_totals
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__not_validate_totals
+msgid "Aceptar diferencia de totales"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_needaction
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_needaction
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Activar o Registrar Cliente"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__activity_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__activity_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__activity_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__activity_type
+msgid "Actividad económica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__activity_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__activity_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__activity_type
+msgid "Actividad económica por defecto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Actividades Económicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__activity_types
+msgid "Actividades económicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__activity_types
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__activity_types
+msgid "Actividades económicas Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__validity
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__active
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__active
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_company__state__active
+msgid "Activo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_remote_update
+msgid "Actualización remota de Facturación Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Actualizar Certificado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Actualizar Usuario"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_partner_result_mh_mag_lines_wizard__type__acuicultores
+msgid "Acuicultores"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Adjunto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__invoice_attachment_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__invoice_attachment_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__invoice_attachment_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__invoice_attachment_ids
+msgid "Adjuntos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_electronic_invoice_email_attachment_line
+msgid "Adjuntos adicionales de email"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__tax_administration
+msgid "Administración Tributaria"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Agregar Nota de débito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__validate_cabys
+msgid ""
+"Al validar la factura se busca que los productos estén dentro del dominio de"
+" cabys de la exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Alc
+msgid "Alquiler de uso comercial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Al
+msgid "Alquiler de uso habitacional"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__frm_ws_ambiente
+msgid "Ambiente"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__api_key
+msgid "Api Key"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__master_api_key
+msgid "Api Key Master"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__apply_cabys
+msgid "Aplicar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_ir_attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_attachment_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_attachment_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nº de archivos adjuntos"
+
+#. module: cr_electronic_invoice
+#: model:mail.template,subject:cr_electronic_invoice.template_expiration_date_p12
+msgid "Aviso: Facturación Electrónica de Odoo {{object.name}}"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__content_label
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__content_label
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__content_label
+msgid "Ayuda"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__add_in
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__add_in
+msgid "Añadir en"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__neighborhood_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Barrio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__neighborhood_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__neighborhood_id
+msgid "Barrios"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Borrador"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+msgid "Buscar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.cr_electronic_product_category_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+msgid "Buscar Cabys (Odoo)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_product_result_cabys_wizard
+msgid "Búsqueda Cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__electronic_voucher_supplier_id
+msgid "CE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__electronic_voucher_line_id
+msgid "CE Linea"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+msgid "Cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__cabys_line_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__cabys_line_ids
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_exoneration_wizard
+msgid "Cabys permitidos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_debit_note_wizard
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_purchase_invoice_wizard
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Cancelar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Cancelar Factura Rechazada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__quantity
+msgid "Cantidad"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__quantity_invoices_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__quantity_invoices_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__quantity_invoices_error
+msgid "Cantidad de factura error de ayer"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__quantity_invoices_rejected
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__quantity_invoices_rejected
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__quantity_invoices_rejected
+msgid "Cantidad de factura rechazada del dia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__county_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__county_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__county_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Cantón"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_tax__other_charge
+msgid "Cargos directos al cliente"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__category_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__category_id
+msgid "Categoría encontrada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__categories_ids
+msgid "Categorías"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_create_exoneration_wizard
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_exoneration_wizard
+msgid "Cerrar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "City"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__partner_id
+msgid "Cliente relacionado a la exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__code
+msgid "Codigo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__python_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__python_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__python_code
+msgid "Codigo Python"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Cm
+msgid "Comisiones"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__company_id
+msgid "Compania"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__company_attachment_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__company_id
+msgid "Compañía"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Compañía receptora"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_company_line__element__compraentrega
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_invoice_line__element__compraentrega
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_partner_line__element__compraentrega
+msgid "CompraEntrega"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.electronic_voucher_supplier_tree_view
+msgid "Comprobante"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__electronic_voucher_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__electronic_voucher_id
+msgid "Comprobante Electronico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_electronic_voucher_supplier
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__receiver_message_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__receiver_message_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__receiver_message_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Comprobante Electrónico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_electronic_voucher_supplier_line
+msgid "Comprobante Electrónico Linea"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_electronic_voucher_supplier_other_information_line
+msgid "Comprobante Electrónico Otra Información"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__xml_comprobante
+msgid "Comprobante XML"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__electronic_voucher
+msgid "Comprobante electrónico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+msgid "Comprobantes Electrónicos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_electronic_voucher_supplier
+msgid "Comprobantes Electrónicos de Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Comprobantes de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Comprobantes sin enviar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Comprobantes sin enviar último mes"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_sale_conditions
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_sale_conditions
+msgid "Condiciones de Venta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment_term__sale_conditions_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_sale_conditions_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_sale_conditions_tree
+msgid "Condiciones de venta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_sale_conditions
+msgid "Condición de venta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_iva_condition
+#: model:ir.model,name:cr_electronic_invoice.model_iva_condition
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__iva_condition_id
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_iva_condition
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_iva_condition_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_iva_condition_tree
+msgid "Condición del IVA"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__iva_condition_id
+msgid "Condición del IVA por defecto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_config_electronic_invoice
+msgid "Configuración de Facturación Electrónica General"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:res.groups,name:cr_electronic_invoice.electronic_invoice_settings
+msgid "Configuración de facturación electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Configuración general"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+msgid "Configuración para Facturación Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+msgid "Configuración unica para todas las compañias de FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_config_electronic_invoice
+msgid "Cong. FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__company_id
+msgid "Conpania"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__consecutive_number_xml
+msgid "Consecutivo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.electronic_voucher_supplier_tree_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Consecutivo Receptor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.electronic_voucher_supplier_tree_view
+msgid "Consecutivo XML"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Consecutivo del XML cargado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_create_exoneration_wizard
+msgid "Consulta de Documento de Exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_create_exoneration_wizard
+msgid "Consultar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Consultar en MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__partner_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__partner_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__res_partner_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__res_partner_id
+msgid "Contacto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__content
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__content
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__content
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__content
+msgid "Contenido"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__is_special_taxpayer
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__is_special_taxpayer
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Contribuyente especial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__email
+msgid "Correo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_mails_electronic_invoice
+msgid "Correo Electrónico Adicional"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__name
+msgid "Correo adicional para FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__emails_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__emails_ids
+msgid "Correos electrónicos adicionales para FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__frm_pin
+msgid "Correspondiente al certificado (Llave Criptográfica)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__country_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__country_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Country"
+msgstr "País"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_debit_note_wizard
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_purchase_invoice_wizard
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_exoneration_wizard
+msgid "Crear"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_position_form_inherit_form
+msgid "Crear Documento de Exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.action_create_vendor_invoice_wizard_from_list
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Crear Factura de Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Crear contacto de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__electronic_voucher_create_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__electronic_voucher_create_invoice
+msgid ""
+"Crear factura de proveedor al cargar el comprobante electrónico desde el "
+"email"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__electronic_voucher_create_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__electronic_voucher_create_invoice
+msgid "Crear factura de proveerdor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.actions.act_window,help:cr_electronic_invoice.action_invoice_tree_nd
+msgid "Create a customer invoice"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.actions.act_window,help:cr_electronic_invoice.action_invoice_tree_nd
+msgid ""
+"Create invoices, register payments and keep track of the discussions with "
+"your customers."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__create_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__create_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__account_id
+msgid "Cuenta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_purchase_invoice_line_wizard__account_id
+msgid "Cuenta que corresponda con la descripción"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_res_currency
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__ref
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__ref
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_tree
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_kanban
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_select_inherit
+msgid "Cédula"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_uom_uom__code
+msgid "Código"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_category__cabys_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__cabys_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__cabys_code
+msgid "Código Cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_search_view
+msgid "Código Cabys de categoria"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__code_cfia
+msgid "Código Proyecto CFIA"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__code
+msgid "Código Técnico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.report_saleorder_document
+msgid "Código cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__fax_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__fax_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__fax_code
+msgid "Código de Fax"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_reference_code
+msgid "Código de Referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_invoice_tax_code_rate
+msgid "Código de la tarifa del impuesto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_reference_code
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_reference_code
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_reference_code_tree
+msgid "Código de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__phone_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__phone_code
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__phone_code
+msgid "Código de teléfono"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_product__cabys_code
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_template__cabys_code
+msgid ""
+"Código obtenido del Catálogo de bienes y servicios (Cabys), el codigo "
+"tambien puede ser definido a nivel de Categoría (Dejando el campo vacío. "
+"Nota: El código del producto tiene prioridad sobre el código de la "
+"Categoría)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_category__cabys_code
+msgid ""
+"Código obtenido del Catálogo de bienes y servicios (Cabys), el codigo "
+"tambien puede ser definido a nivel de Categoría Padre (Dejando vacío el "
+"campo. Nota: El código de la Categoría Hija tiene prioridad sobre el código "
+"de la Categoría Padre)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Código postal"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Código que provee el cliente que será utilizado para identificar el "
+"elemento. Ejemplo final en el XML: <OtroTexto codigo='WMNumeroOrden'>"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_activity_code
+msgid "Códigos de actividad"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__mode_debug
+msgid "DEBUG"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Dato predefinido. Ejemplo final en el xml: <OtroTexto "
+"codigo='WMNumeroOrden'>7700356541</OtroTexto>"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Datos adicionales"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Datos adicionales por defecto (Nodo Otros del xml)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__other_information_line_ids
+msgid ""
+"Datos adicionales que son de libre estructura (OtroTexto, OtroContenido) "
+"agregados por el proveedor para una comunicación adicional, se cargan de "
+"forma jerárquica para su correcta lectura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Datos cargados del xml"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Datos de Cyberfuel"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Datos del Ministerio de Hacienda"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Datos generales"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_invoice_download_vouchers
+msgid "Descarga de comprobantes electrónicos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.account_invoice_download_vouchers_view
+msgid "Descargar Archivos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.account_invoice_download_vouchers_view
+msgid "Descargar comprobantes"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.action_download_vouchers_from_list
+msgid "Descargar comprobantes electrónicos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__detail
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__description
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__detail
+msgid "Descripción"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_category__cabys_description
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__cabys_description
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__cabys_description
+msgid "Descripción Cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_result_cabys_category_line_wizard
+msgid "Descripción de categoría"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__description
+msgid "Descripción de categorías"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.report_saleorder_document
+msgid "Descuento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Desea activar o registrar el cliente, aplica solo para Cyberfuel"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Desea actualizar el certificado, aplica solo para Cyberfuel"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Desea actualizar el usuario, aplica solo para Cyberfuel"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Desea inactivar el  cliente, aplica solo para Cyberfuel"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__not_send_mail_fe
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__not_send_mail_fe
+msgid ""
+"Deshabilita el envió automático de la factura y los XML por correo "
+"electrónico. Pensado para clientes que no necesitan los XMLs o empresas "
+"extranjeras"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_company__frm_ws_ambiente__disabled
+msgid "Deshabilitado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__reference_reason
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__reference_reason
+msgid "Detalle"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__return_iva
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__return_iva
+msgid "Devolver IVA"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__journal_id
+msgid "Diario"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__electronic_invoice
+msgid "Diario para FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Dirección exacta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__display_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__district_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__district_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__district_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Distrito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__invoice_id
+msgid "Documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__email_attachment
+msgid "Documento / Archivo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__external_document_id
+msgid "Documento Externo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_exoneration_tax_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_exoneration_tax_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position_tax__exoneration
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__exoneration_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__exoneration_id
+msgid "Documento de Exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move_reversal__invoice_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__invoice_id
+msgid "Documento de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_external_document
+msgid "Documento externo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Documentos Adjuntos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_exoneration_tax_electronic_invoice
+msgid "Documentos de Exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_type_form
+msgid "Documentos de exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Documentos de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_bank_statement_line__invoice_attachment_ids
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_move__invoice_attachment_ids
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_payment__invoice_attachment_ids
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__invoice_attachment_ids
+msgid ""
+"Documentos que serán enviados por correo electrónico junto a los archivos de"
+" la factura electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_journal__terminal
+msgid ""
+"Ejemplo: Puntarenas tiene tres puntos de venta, cada una representa una "
+"terminal las que serían 00001, 00002, etc. Pertenecientes a la sucursal 001,"
+" Resultado: 00100001, 00100002, etc."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_journal__sucursal
+msgid "Ejemplo: sucursal de Puntarenas 001, sucursal de Guanacaste 002, etc."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "El campo 'Contenido' se torna de solo lectura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "El campo 'Contenido' se torna requerido"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__element
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__element
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__element
+msgid "Elemento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_mail_thread
+msgid "Email Thread"
+msgstr "Hilo de mensajes"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__supplier_xml
+msgid "Emisor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.electronic_voucher_supplier_tree_view
+msgid "Emisor (Proveedor)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Emisor del XML cargado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_purchase_invoice_wizard
+msgid ""
+"En cada proveedor es posible configurar un producto por defecto en la "
+"pestaña “Facturación electrónica”, esto permitirá rellenar las líneas con un"
+" producto genérico y una cuenta contable."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__enviado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__enviado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__enviado
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Enviado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__send_mail
+msgid "Enviar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__error
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Error"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__consultar_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__consultar_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__consultar_error
+msgid "Error al consultar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__enviado_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__enviado_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__enviado_error
+msgid "Error al enviar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Esperando envio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__esperando
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__esperando
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__esperando
+msgid "Esperando envío"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+msgid "Esta configuración  es general para todas las compañías"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__state
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__state
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Estado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.account_move_tree_inherit
+msgid "Estado CE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_move_filter_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Estado Comprobante Electrónico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__state_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__state_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__state_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__state_tributacion
+msgid "Estado FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__state_send_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__state_send_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__state_send_invoice
+msgid "Estado FE Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_move_filter_inherit
+msgid "Estado Factura Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__activated
+msgid "Estado cliente Activo Inactivo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Estado de envio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Estado de envío"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__state_invoice_partner
+msgid ""
+"Estado que indica si la factura recibida esta correcta o no, si esta es "
+"aceptada será parte de los registros contables del Ministerio de Hacienda "
+"para la declaración de impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_uom_uom__code
+msgid ""
+"Este código ya está establecido por el MH, por lo que debe buscar el código "
+"correcto relacionado a la unidad de medida."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__label
+msgid "Etiqueta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Etiqueta solicitada por el cliente para su lectura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+msgid "Exonerado en 13% COLEGIO FEDERADO"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:mail.template,name:cr_electronic_invoice.template_expiration_date_p12
+msgid "FE: Aviso: Facturación Electrónica Llave Criptográfica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_charge_xml_supplier_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_charge_xml_supplier
+msgid "FE: Cargar comprobante electronico de proveedor recibido por correo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_consultahacienda_receptor_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_consultahacienda_receptor
+msgid "FE: Consulta Hacienda Comprobantes"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_consultahacienda_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_consultahacienda
+msgid "FE: Consulta Hacienda Facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_exchange_rate_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_exchange_rate
+msgid "FE: Consultar tipo cambio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_send_electronic_out_invoice_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_send_electronic_out_invoice
+msgid "FE: Enviar Factura Electronica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_send_xml_supplier_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_send_xml_supplier
+msgid "FE: Enviar comprobante electronico de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_retry_send_invoice_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_retry_send_invoice
+msgid "FE: Intentar envio y consulta de factura con errores"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:mail.template,name:cr_electronic_invoice.template_electronic_voucher_supplier
+msgid "FE: Respuesta al comprobante electrónico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.ir_cron_check_expiration_date_p12_ir_actions_server
+#: model:ir.cron,cron_name:cr_electronic_invoice.ir_cron_check_expiration_date_p12
+msgid ""
+"FE: Verificar la fecha de expiración del certificado (.p12) de la compañía"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__electronic_invoice_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__invoice_attachment_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__invoice_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__move_id
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__01
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_company_line__add_in__out_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_partner_line__add_in__out_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Factura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__is_electronic_invoice
+msgid "Factura Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Factura de Compra"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__09
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Factura de Exportación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__purchase_invoice_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__purchase_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__purchase_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__08
+msgid "Factura de compra"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__export_invoice_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__export_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__export_invoice
+msgid "Factura de exportación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_purchase_invoice_wizard
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__invoice_id
+msgid "Factura de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Factura(s) Electrónica(s) Rechazada(s), por favor atender el caso."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid ""
+"Factura(s) Electrónica(s) que presentan algún error, por favor atender el "
+"caso."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_config_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.cr_electronic_product_category_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_uom_form_view_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_journal_inherit_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_tax_form_inherit
+msgid "Facturación Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_electronic_invoice
+msgid "Facturación electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__conexion_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__conexion_error
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__conexion_error
+msgid "Fallo conexión"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__fax
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__fax
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__fax
+msgid "Fax"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__date_issuance
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__date_issuance
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__date_issuance
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__date_issuance
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__date_issue
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__date_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__date_issue
+msgid "Fecha de emisión"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__date_presentation
+msgid ""
+"Fecha de emisión de la factura electrónica de proveedor, se permite "
+"modificar para su uso en reportes."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__date_issuance
+msgid "Fecha de emisión formato"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__date_issuance_receiver
+msgid "Fecha de envío"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__expiration_date_p12
+msgid "Fecha de expiración de Llave Criptográfica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__date_presentation
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Fecha de presentación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__validate_date
+msgid "Fecha de validación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__due_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__due_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__due_date
+msgid "Fecha de vencimiento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_fiscal_position
+msgid "Fiscal Position"
+msgstr "Posición fiscal"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_follower_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_follower_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_partner_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_partner_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid ""
+"Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - 11 a 12 dígitos, NITE - "
+"10 dígitos, Extranjero - 10 a 20 dígitos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__applicable_expenditure
+msgid "Gasto Aplicable"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.create_vendor_invoice_wizard_view
+msgid "Generar facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Group By"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Guardar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Guardar Actividades Económicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__is_additional_mail
+msgid "Guardar como correo adicional"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+msgid "Guardar código seleccionado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Guardar email"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Guardar nombre"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_journal__electronic_invoice
+msgid ""
+"Habilita el requerido de las secuencias y otras validaciones para "
+"Facturación Electrónica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__has_message
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__has_message
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__time_issue
+msgid "Hora de emisión"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__default_time_issue
+msgid "Hora por defecto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__id
+msgid "ID"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__model_active_id
+msgid "ID activo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_partner_result_mh_mag_lines_wizard__type__incopesca
+msgid "INCOPESCA"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__rel_id
+msgid "Id de special tags"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__supplier_ref_xml
+msgid "Identificación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Identificación del Emisor del XML cargado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__message_needaction
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__message_needaction
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+"Si se encuentra seleccionado, hay nuevos mensajes que requieren tu atención."
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__message_has_error
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__message_has_sms_error
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_error
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_sms_error
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__message_has_error
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si se encuentra seleccionado, algunos mensajes tienen error de envío."
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_config_electronic_invoice__mode_debug
+msgid ""
+"Imprime en la terminal del servidor el proceso de facturación electrónica, \n"
+"*Las facturas que se cargan\n"
+"*La factura que está en proceso\n"
+"*Los datos que se envían a MH\n"
+"*El número electrónico de la factura enviada\n"
+"*Errores relacionados\n"
+"\n"
+"*Mantener desactivado, si no es necesario el depurador"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__tax
+msgid "Impuesto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__accredit_tax
+msgid "Impuesto Acreditar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__tax_return_iva
+msgid "Impuesto Devolución del IVA 4%"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__taxs
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+msgid "Inactivar Cliente"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_company__state__inactive
+msgid "Inactivo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_product__code_type_id
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_template__code_type_id
+msgid ""
+"Indica el tipo de código utilizado para identificar los productos. Se "
+"relaciona con el campo 'Referencia interna'"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Indica en que documento se tiene que agregar el elemento, si está vacío se "
+"agrega en ambos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__report_invoice
+msgid "Informe de facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Ingresar en cola"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_is_follower
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_is_follower
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "JRNL/2016/00001"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_journal
+msgid "Journal"
+msgstr "Diario"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_tax__tax_rate
+msgid ""
+"La tarifa es requerida cuando el tipo de impuesto es: Impuesto al valor "
+"agregado o IVA (cálculo especial)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges____last_update
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__write_uid
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_invoice_download_vouchers__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_create_vendor_invoice_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__write_date
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_category_line_wizard__product_result_cabys_line_id
+msgid "Linea cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_wizard__line_ids
+msgid "Lineas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Lineas de Factura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_exoneration_cabys_line
+msgid "Lineas de cabys de exoneracion"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_exoneration_cabys_line_wizard
+msgid "Lineas de cabys de exoneracion wizard"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__electronic_voucher_line_ids
+msgid "Lineas del comprobante"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__other_information_line_ids
+msgid "Lineas otros datos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__signature
+msgid "Llave Criptográfica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__master_api_key
+msgid ""
+"Llave Maestra para generar tokens y realizar funciones de mantenimiento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Los campos 'Elemento' y 'Código Tecnico' se tornan no editables en facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_reference_document_line
+msgid "Líneas de Documento de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__mag_lines
+msgid "Líneas de MAG"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__activity_lines
+msgid "Líneas de actividades económicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__line_ids
+msgid "Líneas de cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__reference_document_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__reference_document_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__reference_document_ids
+msgid "Líneas de documento de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__special_tags_lines
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__special_tags_lines
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__special_tags_lines
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__special_tags_lines
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__special_tags_lines
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__special_tags_lines
+msgid "Líneas de etiquetas adicionales XML"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_fe_special_tags_company_line
+msgid "Líneas para el nodo otros del xml Conpany"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_fe_special_tags_invoice_line
+msgid "Líneas para el nodo otros del xml Facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_fe_special_tags_partner_line
+msgid "Líneas para el nodo otros del xml Partner"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_partner_result_mh_mag_lines_wizard__type__mag
+msgid "MAG"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_main_attachment_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_main_attachment_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Adjuntos principales"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__max_invoice_consult
+msgid "Maximo de consultas a MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__max_send_invoice
+msgid "Maximo de envios a MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__max_send_supplier
+msgid "Maximo de envios a MH (CE)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__electronic_invoice_return_message
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__electronic_invoice_return_message
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__electronic_invoice_return_message
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__electronic_invoice_return_message
+msgid "Mensaje"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__partial_acceptance_sequence_id
+msgid "Mensaje Receptor (Aceptación Parcial)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__sequence_electronic_invoice_provider
+msgid "Mensaje Receptor (Aceptación)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__rejection_sequence_id
+msgid "Mensaje Receptor (Rechazo)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_has_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de Envío de Mensaje"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.product_uom_square_meter
+msgid "Metro Cuadrado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.product_uom_cubic_meter
+msgid "Metro Cúbico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__model_name
+msgid "Modelo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_config_electronic_invoice
+msgid "Modo depurador"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__currency
+msgid "Moneda"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__discount
+msgid "Monto de descuento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__defaulter
+msgid "Moroso"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__show_cabys
+msgid "Mostrar Cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__show_currency_rate
+msgid "Mostrar tipo de cambio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__show_currency_rate
+msgid "Muestra en el reporte de factura el tipo de cambio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__show_cabys
+msgid ""
+"Muestra en el reporte de factura y ventas el código cabys de cada producto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__payment_methods_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__payment_methods_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__payment_methods_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__payment_methods_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__payment_methods_id
+msgid "Método de Pago"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_payment_methods
+msgid "Método de pago"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_payment_methods_tree
+msgid "Métodos de Pago"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_payment_methods
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_payment_methods
+msgid "Métodos de pago"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_config_electronic_invoice__name
+msgid "Name"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_move_line__discount_note
+msgid ""
+"Naturaleza del descuento, si se deja vacío se enviara por defecto: Descuento"
+" comercial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__no_encontrado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__no_encontrado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__no_encontrado
+msgid "No encontrado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__not_send_mail_fe
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__not_send_mail_fe
+msgid "No enviar correo FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__not_presentable
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__not_presentable
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__not_presentable
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "No presentable"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_code_type_product__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_code__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__name
+msgid "Nombre"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__name_lowercase
+msgid "Nombre a minúscula"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Nombre a mostrar en facturas referente al contenido solicitado. Este nombre "
+"es solo visual para orientación del colaborador sobre que dato se solicita"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__commercial_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__commercial_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__commercial_name
+msgid "Nombre comercial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_invoice_email_attachment_line__fname_email_attachment
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__fname_electronic_voucher
+msgid "Nombre de archivo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__fname_xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__fname_xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__fname_xml_comprobante
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__fname_xml_comprobante
+msgid "Nombre de archivo Comprobante XML"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__fname_xml_supplier_approval
+msgid "Nombre de archivo Comprobante XML proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__fname_xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__fname_xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__fname_xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__fname_xml_respuesta_tributacion
+msgid "Nombre de archivo XML Respuesta Tributación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__institution_name
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__name_institution
+msgid "Nombre de institución"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__product_name
+msgid "Nombre de producto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_activity_code__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_type__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_iva_condition__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_document_selection__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_other_charges__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_type_reference_document__notes
+msgid "Nota"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__nc_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__credit_note_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__nc_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__nc_count
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__03
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Nota de Crédito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_debit_note_wizard
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_invoice_tree_nd
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__nd_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__nd_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__nd_count
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__02
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_electronic_invoice_tree_nd
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Nota de Débito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_company_line__add_in__out_refund
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_partner_line__add_in__out_refund
+msgid "Nota de crédito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move_line__discount_note
+msgid "Nota de descuento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__debit_note_sequence_id
+msgid "Nota de débito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_type__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_identification_type__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__notes
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__notes
+msgid "Notas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_needaction_counter
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_needaction_counter
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_has_error_counter
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_error_counter
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numero de errores"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__message_needaction_counter
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__message_needaction_counter
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__message_has_error_counter
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_error_counter
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__name
+msgid "Numero Documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__number_electronic_supplier
+msgid "Numero electronico al dar respuesta a un comprobante de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Numero electrónico del XML cargado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__consecutive_number_receiver
+msgid "Número Consecutivo Receptor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.product_template_form_view
+msgid "Número de 12 dígitos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__document_number
+msgid "Número de documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Número de orden"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__number_electronic
+msgid "Número del documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__number_electronic
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__number_electronic
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__number_electronic
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__number_electronic
+msgid "Número electrónico"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__number_electronic_supplier
+msgid "Número electrónico comprobante"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_external_document__number_electronic
+msgid "Número electrónico, Orden del ICE, Número de factura timbrada, etc."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Número electrónico:"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__omitted
+msgid "Omiso"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__send_consult_order
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__send_consult_order
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__send_consult_order
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__send_consult_order
+msgid "Orden de envío y consulta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Otras señas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_tax__other_charge
+msgid "Otro cargo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Os
+msgid "Otro tipo de servicios"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_company_line__element__otrocontenido
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_invoice_line__element__otrocontenido
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_partner_line__element__otrocontenido
+msgid "OtroContenido"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_company_line__element__otrotexto
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_invoice_line__element__otrotexto
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__fe_special_tags_partner_line__element__otrotexto
+msgid "OtroTexto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Otros
+msgid "Otros"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Otros Datos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Otros datos (Contenido)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__tariff_item
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__tariff_item
+msgid "Partida Arancelaria"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__frm_ws_password
+msgid "Password"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_payment_term
+msgid "Payment Terms"
+msgstr "Plazos de pago"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid ""
+"Permite a la factura ser procesada de nuevo cuando ha excedido el límite de "
+"reprocesos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__frm_pin
+msgid "Pin"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__template_email_voucher
+msgid "Plantilla de Correo Electronico Comprobantes"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__template_email_fe
+msgid "Plantilla de Correo Electronico Facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__product_result_cabys_wizard__type_search__by_code
+msgid "Por código"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__product_result_cabys_wizard__type_search__by_name
+msgid "Por nombre"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__exoneration_percentage
+msgid "Porcentaje"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier_line__taxs
+msgid "Porcentaje (%) y Monto del impuesto (₡)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__purchase_percentage
+msgid "Porcentaje de exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__unit_price
+msgid "Precio unitario"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__main_email
+msgid "Principal"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__procesando
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__procesando
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__procesando
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Procesando"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_company__frm_ws_ambiente__prod
+msgid "Producción"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_category
+msgid "Product Category"
+msgstr "Categoría de producto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Unidad de medida del producto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_product
+msgid "Product Variant"
+msgstr "Variantes de producto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__product_id
+msgid "Producto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line__product_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_cabys_line_wizard__product_id
+msgid "Producto encontrado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__product_id_electronic_voucher
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__product_id_electronic_voucher
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__product_id_electronic_voucher
+msgid "Producto por defecto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_purchase_invoice_line_wizard__product_id
+msgid "Producto que corresponda con la descripción"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__partner_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier_filter
+msgid "Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__state_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__state_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "Provincia"
+msgstr "Estado"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__res_company__frm_ws_ambiente__stag
+msgid "Pruebas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move_reversal__reference_code_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_debit_note_wizard__reference_code_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__reason_rejection
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__reference_code_id
+msgid "Razón"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__reason_rejection
+msgid ""
+"Razón por la cual se rechaza o se acepta parcialmente el comprobante XML."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Rechazada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__rechazado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__rechazado
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_invoice_partner__3
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__rechazado
+msgid "Rechazado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__recibido
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__recibido
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__recibido
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Recibido"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__fe_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__fe_count
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__fe_count
+msgid "Referencias"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Registro MAG, INCOPESCA, Acuicultores"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__required
+msgid "Requerido"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__required
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__required
+msgid "Requerido (Contenido)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_mails_electronic_invoice__res_partner_id
+msgid "Res Partner"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__xml_respuesta_tributacion
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__xml_respuesta_tributacion
+msgid "Respuesta XML"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:mail.template,subject:cr_electronic_invoice.template_electronic_voucher_supplier
+msgid ""
+"Respuesta al comprobante electrónico: {{object.consecutive_number_xml}}"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__state_invoice_partner
+msgid "Respuesta del Cliente"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+msgid "Resultado"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_activity_lines_wizard__res_partner_result_mh_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__res_partner_result_mh_id
+msgid "Resultado de consulta"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_line_wizard__product_result_cabys_id
+msgid "Resultado de consulta cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_result_cabys_wizard
+msgid "Resultado de consulta de cabys en MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_product_result_cabys_line_wizard
+msgid "Resultado de consulta de cabys en MH linea"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_res_partner_result_mh_wizard
+#: model:ir.model,name:cr_electronic_invoice.model_res_partner_result_mh_wizard
+msgid "Resultado de consulta de cliente en MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_res_partner_result_mh_activity_lines_wizard
+msgid "Resultado de consulta de cliente en MH Actividades Economicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_res_partner_result_mh_mag_lines_wizard
+msgid "Resultado de consulta de cliente en MH MAG"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_res_partner_result_mh_exoneration_wizard
+#: model:ir.model,name:cr_electronic_invoice.model_res_partner_result_mh_exoneration_wizard
+msgid "Resultado de consulta en MH"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__regime
+msgid "Régimen"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__message_has_sms_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__message_has_sms_error
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Se ejecutará el código python y se pondrá el resultado en el campo "
+"‘Contenido’ cuando se cree la factura."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.create_vendor_invoice_wizard_view
+msgid ""
+"Se procederá a crear una factura de proveedor a los comprobantes seleccionados. <br/><br/>\n"
+"\n"
+"                    **Las facturas de proveedor son  creadas con información básica, por favor proceder a revisar y completar la factura."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.account_invoice_download_vouchers_view
+msgid ""
+"Se procederá a descargar los archivos XMLs de facturación electrónica\n"
+"                        y reporte PDF de cada factura seleccionada, ordenados en carpetas y\n"
+"                        comprimido en un archivo zip."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner_result_mh_wizard__name_lowercase
+msgid ""
+"Se transforma el nombre a minúscula con formato de título, algunos términos "
+"pueden ser incorrectos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__tax_return_iva
+msgid ""
+"Se utiliza cuando la compañía es de salud, vende servicios y el pago es "
+"realizado con Tarjeta."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__activity_types
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__activity_types
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__activity_types
+msgid ""
+"Se utilizan para realizar un dominio en el campo actividad económica en "
+"facturas, mostrando solo las seleccionadas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__product_id_electronic_voucher
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__product_id_electronic_voucher
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__product_id_electronic_voucher
+msgid ""
+"Se utilizará para la creación de factura de proveedor desde Comprobantes "
+"Electrónicos, donde las líneas de factura tendrán este producto por defecto."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_external_document__is_electronic_invoice
+msgid "Se valida que el Número Electrónico sea de 50 dígitos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_payment_methods__sequence
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_sale_conditions__sequence
+msgid "Secuencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_journal_inherit_form
+msgid "Secuencia de Ubicación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_other_information_line__hierarchy_sequence
+msgid "Secuencia de jerarquía"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_account_journal_inherit_form
+msgid "Secuencias de Documentos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__health_service
+msgid "Servicio de salud"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_Spe
+msgid "Servicios Personales"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.product_uom_sp
+msgid "Servicios Profesionales"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:uom.uom,name:cr_electronic_invoice.ei_product_uom_St
+msgid "Servicios Técnicos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_product__return_iva
+#: model:ir.model.fields,help:cr_electronic_invoice.field_product_template__return_iva
+msgid ""
+"Si el pago es por tarjeta y este campo está marcado se enviará a MH el "
+"Impuesto devuelto al consumidor. (Solo aplica para servicios de salud)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_bank_statement_line__not_validate_totals
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_move__not_validate_totals
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_payment__not_validate_totals
+msgid ""
+"Si esta opción se activa, no se realizará la comparación entre el total de "
+"la factura y el total del comprobante xml de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_mails_electronic_invoice__send_mail
+msgid ""
+"Si está marcado se envía el correo electrónico de FE a la dirección indicada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_mails_electronic_invoice__main_email
+msgid "Si está marcado se muestra el correo en el reporte y xml de la FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_config_electronic_invoice__max_invoice_consult
+#: model:ir.model.fields,help:cr_electronic_invoice.field_config_electronic_invoice__max_send_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_config_electronic_invoice__max_send_supplier
+msgid "Si ingresa 0 se tomaran todas las facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Si no hay ningún correo marcado como “Principal” se tomara en cuenta el "
+"campo “Correo electrónico” para el envió de las facturas electrónicas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__due_date
+msgid ""
+"Si se asigna se comprobará su fecha de vencimiento al validar la factura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__fax
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__phone_code
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__fax_code
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_partner__phone_code
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__fax_code
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_users__phone_code
+msgid "Sin espacios ni guiones"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid ""
+"Sin espacios ni guiones, Física - 9 dígitos, Jurídica - 10 dígitos, DIMEX - "
+"11 a 12 dígitos, NITE - 10 dígitos, Extranjero - 10 a 20 dígitos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_res_partner_result_mh_wizard
+msgid "Situación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__read_only
+msgid "Solo lectura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__read_only_content
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__read_only_content
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__read_only_content
+msgid "Solo lectura (Contenido)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_company_line__read_only
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_partner_line__read_only
+msgid "Solo lectura (Elemento y Código Técnico)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_create_exoneration_wizard
+msgid ""
+"Solo los documentos de tipo \"Exenciones Dirección General de Hacienda\" "
+"pueden ser consultados. Ej: AL-00125155-19."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#. odoo-python
+#: code:addons/cr_electronic_invoice/models/.ipynb_checkpoints/ir_attachment_inherit-checkpoint.py:0
+#: code:addons/cr_electronic_invoice/models/.ipynb_checkpoints/ir_attachment_inherit-checkpoint.py:0
+#: code:addons/cr_electronic_invoice/models/ir_attachment_inherit.py:0
+#: code:addons/cr_electronic_invoice/models/ir_attachment_inherit.py:0
+#, python-format
+msgid "Sorry, you are not allowed to access this document."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__sub_total
+msgid "Subtotal"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__sucursal
+msgid "Sucursal"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_tax__tax_rate
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_invoice_tax_code_rate__rate
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__tax_rate
+msgid "Tarifa"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__tax_type_rate_ids
+msgid "Tarifa y Tipo de impuesto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_invoice_tax_code_rate
+msgid "Tarifas de impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_tax
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_account_fiscal_position_tax
+msgid "Tax Mapping of Fiscal Position"
+msgstr "Mapeo de impuestos de la posición fiscal"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__terminal
+msgid "Terminal"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_mag_lines_wizard__type
+msgid "Tipo"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__document_type_id
+msgid "Tipo de Documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_activity_code
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_activity_code_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_activity_code_tree
+msgid "Tipo de actividad económica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_fe_special_tags_invoice_line__type_add
+msgid "Tipo de agregado de linea"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_result_cabys_wizard__type_search
+msgid "Tipo de búsqueda"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__exchange_rate
+msgid "Tipo de cambio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__code_type_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__code_type_id
+msgid "Tipo de código"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_code_type_product
+msgid "Tipo de código del producto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_type_document_selection
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__type_document_selection
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__type_document_selection
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__type_document_selection
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__type_document
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_reference_document_line__type_reference_document_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_exoneration_wizard__document_type
+msgid "Tipo de documento"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__type_document
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__type_document
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__type_document
+msgid "Tipo de documento (xml)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_type_reference_document
+#: model:ir.model,name:cr_electronic_invoice.model_type_reference_document
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_type_reference_document_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_type_reference_document_tree
+msgid "Tipo de documento de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_reference_document_line__type_reference_document_id
+msgid ""
+"Tipo de documento seleccionado en el campo “Documento de referencia” o "
+"acción específica a realizar sobre el documento. Ej: Reemplaza factura "
+"rechazada por MH."
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__identification_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner_result_mh_wizard__identification_id
+msgid "Tipo de identificacion"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_identification_type
+#: model:ir.model,name:cr_electronic_invoice.model_identification_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__identification_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__identification_id
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_identification_type
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_identification_type_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_identification_type_tree
+msgid "Tipo de identificación"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_invoice_tax_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_tax__tax_type
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_tax_type_rate__tax_type
+msgid "Tipo de impuesto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_tax_type_rate
+msgid "Tipo de impuesto y tarifa"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_type_other_charges
+#: model:ir.model,name:cr_electronic_invoice.model_type_other_charges
+msgid "Tipo de otros cargos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_invoice_tax_code_rate
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_invoice_tax_code_rate_form
+msgid "Tipos de Tarifas de impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_activity_code
+msgid "Tipos de actividad económica"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_code_type_product
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_code_type_product_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_code_type_product_tree
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_type_tree
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_invoice_tax_code_rate_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_invoice_tax_code_rate_tree
+msgid "Tipos de códigos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_code_type_product
+msgid "Tipos de códigos (Productos)"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_exoneration_type
+msgid "Tipos de documento de exoneración o autorización"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_type_reference_document
+msgid "Tipos de documento de referencia"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_exoneration_type
+msgid "Tipos de documentos de exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_exoneration_type
+msgid "Tipos de exoneración"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.act_window,name:cr_electronic_invoice.action_invoice_tax_type
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_invoice_tax_type
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_invoice_tax_type_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_invoice_tax_type_tree
+msgid "Tipos de impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_type_other_charges_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_type_other_charges_tree
+msgid "Tipos de otos cargos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.ui.menu,name:cr_electronic_invoice.menu_type_other_charges
+msgid "Tipos de otros cargos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_journal__ticket_sequence_id
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__type_document__04
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Tiquete"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__amount_total_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__amount_total_line
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Total"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__amount_tax_electronic_invoice
+msgid "Total  Impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__amount_total_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__amount_total_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__amount_total_electronic_invoice
+msgid "Total FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__total_tax_amount
+msgid "Total Impuestos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__total_other_charges
+msgid "Total Otros Cargos"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__amount_tax_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__amount_tax_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__amount_tax_electronic_invoice
+msgid "Total de impuestos FE"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_product__commercial_measurement
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_product_template__commercial_measurement
+msgid "Unidad de Medida Comercial"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier_line__unit_measurement
+msgid "Unidad de medida"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__frm_ws_identificador
+msgid "Usuario"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__currency_used
+msgid "Utilizar tasas de cambio"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_external_document__is_validate
+msgid "Validada"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_send_invoice__validating_signature
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__account_move__state_tributacion__validating_signature
+#: model:ir.model.fields.selection,name:cr_electronic_invoice.selection__electronic_voucher_supplier__state_tributacion__validating_signature
+msgid "Validando firma"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_electronic_voucher_supplier
+msgid "Validar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__validate_pdf
+msgid "Validar PDF adjunto"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_exoneration_tax_electronic_invoice__validate_cabys
+msgid "Validar cabys"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.actions.server,name:cr_electronic_invoice.action_validate_xml_from_list
+msgid "Validar comprobantes"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_bank_statement_line__currency_rate_save
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_move__currency_rate_save
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_payment__currency_rate_save
+msgid "Valor del dolar"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_move_form_electronic_invoice
+msgid "Ver facturas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.exoneration_tax_electronic_invoice_tree_view
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_exoneration_tax_electronic_invoice
+msgid "Verificar Autorización"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__invisible_expenditure_accredit
+msgid "Volver invisible Impuesto Acreditar y Gasto Aplicable"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__validate_pdf
+msgid ""
+"Válida en facturas de proveedor que el comprobante electrónico tenga su "
+"respectivo documento pdf adjunto a la factura"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "WMNumeroOrden"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_account_fiscal_position__website_message_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__website_message_ids
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_company__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,help:cr_electronic_invoice.field_account_fiscal_position__website_message_ids
+#: model:ir.model.fields,help:cr_electronic_invoice.field_electronic_voucher_supplier__website_message_ids
+#: model:ir.model.fields,help:cr_electronic_invoice.field_res_company__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_purchase_invoice_wizard
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_purchase_invoice_line_wizard__purchase_invoice_wizard_id
+msgid "Wizard para creación de factura de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_purchase_invoice_line_wizard
+msgid "Wizard para creación de factura de proveedor lineas"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_debit_note_wizard
+msgid "Wizard para creación de nota de débito"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model,name:cr_electronic_invoice.model_create_vendor_invoice_wizard
+msgid "Wizard para crear facturas de proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_electronic_voucher_supplier__xml_supplier_approval
+msgid "XML Proveedor"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "ZIP"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_partner__zip
+#: model:ir.model.fields,field_description:cr_electronic_invoice.field_res_users__zip
+msgid "Zip"
+msgstr "C.P."
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_company_form_inherit
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_partner_form_inherit
+msgid "inv.name or inv.ref"
+msgstr ""
+
+#. module: cr_electronic_invoice
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice.view_product_result_cabys_wizard_form
+msgid "jugo de tomate"
+msgstr ""
